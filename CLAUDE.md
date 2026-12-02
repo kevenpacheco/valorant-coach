@@ -63,6 +63,12 @@ Todo commit segue o [Conventional Commits 1.0.0](https://www.conventionalcommits
 
 **Versões:** cada push na `main` gera uma versão (`.github/workflows/versao.yml`), pelo maior incremento entre os commits enviados. A ação cria o commit `chore(release): vX.Y.Z` e a tag: **não** edite à mão o `version` do `package.json` nem o `CHANGELOG.md`, e **não** crie tags. Antes de um novo push, rode `git pull --rebase`.
 
+## Cobertura da Base de Conhecimento
+A Base de Conhecimento deve contemplar **todos os agentes**, inclusive os que o Keven não joga hoje, porque em algum momento ele pode jogar com eles (pedido dele em 2026-12-02).
+- Em `/adicionar-aula`, dica concreta de qualquer agente entra no checklist do agente/papel em `conhecimento/principios.md` (crie o checklist se não existir). Não descarte por não ser Omen, Sova ou Cypher; continue filtrando o que for errado ou genérico.
+- Na análise de partida, a calibragem continua pelo agente jogado naquela partida.
+- Situação em 2026-12-02: há checklists para Omen, Sova, Cypher, Astra, Jett, Breach, Killjoy e Chamber; os de Astra, Jett e Chamber vêm do modelo lite e estão marcados como pouco confiáveis. Os demais agentes ainda não têm aula com dica concreta.
+
 ## Regras de análise
 1. **Fato x observação.** `dados.json` é fato (vem da Riot). `log-video.json` é observação do Gemini e pode errar. Um Erro grave precisa de evidência: ou confirmada pelos dados (ex.: morte isolada, não trocada) ou uma observação concreta e plausível do vídeo. Se a evidência é fraca, diga "parece" ou deixe de fora.
 2. **Todo Achado tem**: timestamp do vídeo (MM:SS), o que aconteceu, o Princípio relacionado (id) e como corrigir.
