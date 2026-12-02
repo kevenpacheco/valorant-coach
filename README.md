@@ -77,6 +77,18 @@ E o [`perfil.md`](perfil.md) é atualizado com erros recorrentes, pontos fortes,
 └── docs/                      # setup e decisões (ADR)
 ```
 
+## Versões
+
+A cada commit que chega na `main`, o GitHub Actions ([`versao.yml`](.github/workflows/versao.yml)) cria uma tag de versão. O primeiro commit é a `v0.0.0`, e a mensagem do commit ([Conventional Commits](https://www.conventionalcommits.org/pt-br/)) decide o quanto sobe:
+
+| Commit | Sobe | Exemplo |
+|---|---|---|
+| `feat!:` ou rodapé `BREAKING CHANGE:` | major | `v0.3.2` → `v1.0.0` |
+| `feat:` | minor | `v0.3.2` → `v0.4.0` |
+| qualquer outro (`fix:`, `chore:`, `docs:`...) | patch | `v0.3.2` → `v0.3.3` |
+
+As tags são a fonte da verdade (o `version` do `package.json` não é atualizado). Para ver o que seria criado sem criar nada: `node scripts/versao.mjs`. Para baixar as tags: `git pull --tags`.
+
 ## Custos
 
 - **Plano grátis do Gemini:** R$ 0. Uma partida de ~40 min em resolução baixa usa ~240 mil tokens, e o script divide em partes e pausa entre elas para caber nos limites.

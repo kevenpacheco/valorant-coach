@@ -1,0 +1,31 @@
+name: Versão
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# Uma execução por vez, para duas não disputarem o mesmo número de versão.
+concurrency:
+  group: versao
+  cancel-in-progress: false
+
+jobs:
+  versionar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # histórico completo e todas as tags
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Testar as regras de versão
+        run: node --test scripts/versao.test.mjs
+
+      - name: Criar e enviar as tags
+        run: node scripts/versao.mjs --aplicar
