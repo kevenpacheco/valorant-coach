@@ -1,0 +1,23 @@
+{
+  "name": "valorant-coach",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Coach de Valorant: Gemini assiste a partida, Claude analisa e escreve o relatório.",
+  "engines": {
+    "node": ">=21.7"
+  },
+  "scripts": {
+    "jogo": "node scripts/dados-jogo.mjs",
+    "modelos": "node scripts/modelos.mjs",
+    "aula": "node scripts/aula.mjs",
+    "encontrar": "node scripts/encontrar-partida.mjs",
+    "dados": "node scripts/dados-partida.mjs",
+    "assistir": "node scripts/assistir.mjs",
+    "teste": "node --test scripts/*.test.mjs",
+    "mira": "node scripts/mira.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1"
+  }
+}

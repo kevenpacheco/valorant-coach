@@ -1,0 +1,118 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { resumirPartida, timeAtacante } from './lib/resumo.mjs';
+import { dividirEmJanelas, normalizarJanela, mesclarJanelas, calibrarSincronia, eventosApiNoVideo } from './lib/log-video.mjs';
+import { lerTimestamp, formatarTimestamp } from './lib/config.mjs';
+import { consolidarRodadas } from './lib/mira.mjs';
+
+const p = (puuid, team) => ({ puuid, name: puuid, tag: 'BR1', team });
+const jogador = (puuid, team_id, agente) => ({ puuid, name: puuid, tag: 'BR1', team_id, agent: { name: agente }, stats: { score: 500, kills: 2, deaths: 1, assists: 0, headshots: 5, bodyshots: 15, legshots: 0, damage: { dealt: 300 } } });
+
+const partida = {
+  metadata: { match_id: 'm1', map: { name: 'Ascent' }, queue: { id: 'competitive', name: 'Competitive' }, started_at: '2026-11-27T21:00:00Z', game_length_in_ms: 2400000 },
+  players: [jogador('eu', 'Blue', 'Omen'), jogador('ali', 'Blue', 'Sova'), jogador('ini', 'Red', 'Jett'), jogador('ini2', 'Red', 'Raze')],
+  teams: [{ team_id: 'Blue', won: true, rounds: { won: 1, lost: 1 } }, { team_id: 'Red', won: false, rounds: { won: 1, lost: 1 } }],
+  rounds: [
+    { id: 0, winning_team: 'Red', result: 'Elimination', stats: [] },
+    { id: 1, winning_team: 'Blue', result: 'Elimination', stats: [], plant: { round_time_in_ms: 60000, site: 'A', player: p('ini', 'Red') } },
+  ],
+  kills: [
+    // Round 1: Jett me mata isolado; Sova troca em 2s.
+    { round: 0, time_in_round_in_ms: 30000, time_in_match_in_ms: 60000, killer: p('ini', 'Red'), victim: p('eu', 'Blue'), weapon: { name: 'Vandal' }, location: { x: 0, y: 0 }, player_locations: [{ player: p('ini', 'Red'), location: { x: 1000, y: 0 } }, { player: p('ali', 'Blue'), location: { x: 3000, y: 0 } }] },
+    { round: 0, time_in_round_in_ms: 32000, time_in_match_in_ms: 62000, killer: p('ali', 'Blue'), victim: p('ini', 'Red'), weapon: { name: 'Phantom' }, location: { x: 1000, y: 0 }, player_locations: [] },
+    // Round 2: Raze mata o Sova; eu troco em 3s.
+    { round: 1, time_in_round_in_ms: 20000, time_in_match_in_ms: 200000, killer: p('ini2', 'Red'), victim: p('ali', 'Blue'), weapon: { name: 'Vandal' }, location: { x: 0, y: 0 }, player_locations: [] },
+    { round: 1, time_in_round_in_ms: 23000, time_in_match_in_ms: 203000, killer: p('eu', 'Blue'), victim: p('ini2', 'Red'), weapon: { name: 'Ghost' }, location: { x: 500, y: 0 }, player_locations: [{ player: p('eu', 'Blue'), location: { x: 0, y: 500 } }] },
+  ],
+};
+
+test('resumo detecta morte isolada, trocada, first death e troca feita', () => {
+  const r = resumirPartida(partida, partida.players[0], []);
+  assert.equal(r.eu.first_deaths, 1);
+  assert.equal(r.eu.mortes_trocadas, 1);
+  assert.equal(r.eu.mortes_isoladas, 1); // Sova a 30 m
+  assert.equal(r.eu.trocas_feitas, 1);
+  assert.equal(r.eu.hs_pct, 25);
+  assert.equal(r.rounds[0].minha_morte.aliado_mais_proximo_m, 30);
+  assert.equal(r.rounds[0].minha_morte.distancia_m, 10);
+  assert.equal(r.rounds[0].placar_antes, '0-0');
+  assert.equal(r.rounds[1].placar_antes, '0-1');
+  assert.equal(r.rounds[0].lado, 'defesa'); // Red ataca primeiro
+  assert.equal(r.rounds[1].compra.nos, 'eco');
+  assert.equal(r.rounds[0].kills[0].vitima, 'VOCÊ');
+  assert.equal(r.rounds[0].kills[0].matador, 'Jett (inimigo)');
+});
+
+test('lados alternam na prorrogação', () => {
+  assert.equal(timeAtacante(0, 12), 'Red');
+  assert.equal(timeAtacante(12, 12), 'Blue');
+  assert.equal(timeAtacante(24, 12), 'Red');
+  assert.equal(timeAtacante(25, 12), 'Blue');
+});
+
+test('timestamps', () => {
+  assert.equal(lerTimestamp('01:15'), 75);
+  assert.equal(lerTimestamp('1:02:03'), 3723);
+  assert.equal(lerTimestamp(''), null);
+  assert.equal(formatarTimestamp(3723), '1:02:03');
+  assert.equal(formatarTimestamp(75), '01:15');
+});
+
+test('janelas com sobreposição e sem sobra minúscula', () => {
+  assert.deepEqual(dividirEmJanelas(2400, 900, 30), [{ inicio: 0, fim: 900 }, { inicio: 870, fim: 1770 }, { inicio: 1740, fim: 2400 }]);
+  assert.deepEqual(dividirEmJanelas(950, 900, 30), [{ inicio: 0, fim: 950 }]);
+});
+
+const janelaBruta = (ts) => ({ rounds: [{ numero: 5, placar_no_hud: '2-2', inicio_compra: ts[0], inicio_acao: ts[1], minha_morte: ts[2], eventos: [{ t: ts[2], tipo: 'morte', descricao: 'x' }], observacoes: [] }], notas_gerais: '' });
+
+test('normaliza timestamps relativos ao trecho', () => {
+  const rel = normalizarJanela(janelaBruta(['00:10', '00:40', '01:10']), { inicio: 870, fim: 1770 });
+  assert.equal(rel.deslocamento_aplicado_s, 870);
+  assert.equal(rel.rounds[0].minha_morte_s, 940);
+  const abs = normalizarJanela(janelaBruta(['15:00', '15:30', '16:00']), { inicio: 870, fim: 1770 });
+  assert.equal(abs.deslocamento_aplicado_s, 0);
+  assert.equal(abs.rounds[0].minha_morte_s, 960);
+});
+
+test('mescla round repetido nas duas janelas sem duplicar eventos', () => {
+  const a = normalizarJanela(janelaBruta(['14:20', '14:50', '']), { inicio: 0, fim: 900 });
+  const b = normalizarJanela(janelaBruta(['14:20', '14:50', '15:20']), { inicio: 870, fim: 1770 });
+  const [r] = mesclarJanelas([a, b]);
+  assert.equal(r.minha_morte_s, 920);
+  assert.equal(r.eventos.length, 1);
+});
+
+test('calibra a sincronia pela base certa e posiciona eventos da API', () => {
+  // Riot conta a partir da queda da barreira: morte em 30s de round, barreira em 100s do vídeo => morte em 130s.
+  const video = [
+    { numero: 1, inicio_compra_s: 70, inicio_acao_s: 100, minha_morte_s: 130 },
+    { numero: 2, inicio_compra_s: 200, inicio_acao_s: 230, minha_morte_s: 270 },
+  ];
+  const api = [
+    { numero: 1, minha_morte: { t_ms: 30000, por: 'Jett', onde: 'A' }, meus_abates: [] },
+    { numero: 2, minha_morte: { t_ms: 40000, por: 'Raze', onde: 'B' }, meus_abates: [{ t_ms: 20000, vitima: 'Raze', arma: 'Ghost', de_onde: 'B' }] },
+  ];
+  const s = calibrarSincronia(video, api);
+  assert.equal(s.base, 'acao');
+  assert.equal(s.calibrado, true);
+  const ev = eventosApiNoVideo(video, api, s);
+  assert.equal(ev.find((e) => e.tipo === 'abate').t_video, '04:10');
+});
+
+test('votação da mira: unânime fica, divergente vira incerto, parado fica de fora', () => {
+  const base = { duelo: 2, round: 2, tipo: 'morte', t_video: '02:24', duelo_visivel: true, pre_mira: 'perto', correcao_vertical: 'pequena', abertura: 'parado_segurando', disparo: 'burst', agachou: false, quem_atirou_primeiro: 'jogador', parado_ao_atirar: 'sim', descricao: 'd' };
+  const c = consolidarRodadas([
+    { ...base, altura_mira_antes: 'cabeca', confianca: 'alta', modelo: 'a' },
+    { ...base, altura_mira_antes: 'peito', confianca: 'media', modelo: 'b' },
+    { ...base, altura_mira_antes: 'peito', confianca: 'alta', modelo: 'b', descricao: '' },
+  ]);
+  assert.equal(c.altura_mira_antes, 'incerto');
+  assert.deepEqual(c.votos.altura_mira_antes, ['cabeca', 'peito', 'peito']);
+  assert.deepEqual(c.campos_incertos, ['altura_mira_antes']);
+  assert.equal(c.disparo, 'burst');
+  assert.equal(c.agachou, false);
+  assert.equal(c.confianca, 'media');
+  assert.equal(c.rodadas, 3);
+  assert.equal('parado_ao_atirar' in c, false);
+  assert.deepEqual(c.descricao, ['d', 'd']);
+});
