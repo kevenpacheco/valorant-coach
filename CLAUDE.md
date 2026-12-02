@@ -30,6 +30,39 @@ Vocabulário do domínio: `GLOSSARY.md`. Por que o Gemini assiste e você analis
 - [x] Montar a Base de Conhecimento (feito em 2026-11-27: 12 aulas de frttt e Saadhak em `conhecimento/aulas/`; ainda dá para acrescentar aulas em inglês e o restante das playlists).
 - [x] Primeira partida real com `/analisar-partida` (feito em 2026-11-27: Corrode 13/11, Omen, 13-7; timestamps 04:16, 05:57 e 24:42 conferidos pelo Keven no vídeo, sincronia validada). Obs.: o nome do arquivo de vídeo pode não ter a data da partida; `npm run encontrar` só lista as 10 últimas partidas (modos como Deathmatch ocupam as vagas), então para partidas antigas filtre por `mode=competitive` na HenrikDev.
 
+## Commits e versões (Conventional Commits)
+Todo commit segue o [Conventional Commits 1.0.0](https://www.conventionalcommits.org/pt-br/v1.0.0/), porque a mensagem decide a versão.
+
+```
+<tipo>(<escopo opcional>): <descrição>
+
+<corpo opcional>
+
+<rodapés opcionais>
+```
+
+| Tipo | Quando usar | Sobe |
+|---|---|---|
+| `feat` | funcionalidade nova | minor |
+| `fix` | correção de bug | patch |
+| `docs` | só documentação (inclui aulas, Princípios, perfil e este arquivo) | patch |
+| `refactor` | muda o código sem mudar o comportamento | patch |
+| `perf` | melhora de desempenho ou de consumo de tokens | patch |
+| `test` | cria ou ajusta testes | patch |
+| `style` | formatação, sem mudar a lógica | patch |
+| `build` | dependências e empacotamento | patch |
+| `ci` | GitHub Actions e automação | patch |
+| `chore` | manutenção que não cabe nos outros | patch |
+| `revert` | desfaz um commit anterior | patch |
+
+- **Quebra de compatibilidade** (ex.: mudar o formato do `dados.json` de um jeito que as partidas antigas deixam de ser lidas): `!` depois do tipo ou escopo (`feat(dados)!: ...`) e/ou rodapé `BREAKING CHANGE: <o que quebrou>`. Sobe major.
+- **Descrição** em português, minúscula, curta (até ~72 caracteres na primeira linha), sem ponto final, dizendo o que o commit faz (ex.: `fix(mira): corrige a contagem de votos`).
+- **Escopo** é a área afetada: `mira`, `dados`, `video`, `aulas`, `conhecimento`, `perfil`, `skills`.
+- **Um assunto por commit.** Se precisar de dois tipos, faça dois commits.
+- **Corpo** (opcional) explica o porquê, separado do título por uma linha em branco.
+
+**Versões:** cada push na `main` gera uma versão (`.github/workflows/versao.yml`), pelo maior incremento entre os commits enviados. A ação cria o commit `chore(release): vX.Y.Z` e a tag: **não** edite à mão o `version` do `package.json` nem o `CHANGELOG.md`, e **não** crie tags. Antes de um novo push, rode `git pull --rebase`.
+
 ## Regras de análise
 1. **Fato x observação.** `dados.json` é fato (vem da Riot). `log-video.json` é observação do Gemini e pode errar. Um Erro grave precisa de evidência: ou confirmada pelos dados (ex.: morte isolada, não trocada) ou uma observação concreta e plausível do vídeo. Se a evidência é fraca, diga "parece" ou deixe de fora.
 2. **Todo Achado tem**: timestamp do vídeo (MM:SS), o que aconteceu, o Princípio relacionado (id) e como corrigir.
