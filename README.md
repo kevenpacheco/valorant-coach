@@ -77,20 +77,6 @@ E o [`perfil.md`](perfil.md) é atualizado com erros recorrentes, pontos fortes,
 └── docs/                      # setup e decisões (ADR)
 ```
 
-## Versões
-
-A cada push na `main`, o GitHub Actions ([`versao.yml`](.github/workflows/versao.yml), com a [conventional-changelog-action](https://github.com/TriPSs/conventional-changelog-action)) gera **uma** versão: atualiza o `package.json` e o `CHANGELOG.md`, faz o commit `chore(release): vX.Y.Z` e cria a tag. A base é a `v0.0.0`, no commit inicial.
-
-A mensagem dos commits ([Conventional Commits](https://www.conventionalcommits.org/pt-br/)) decide o quanto sobe. Num push com vários commits, vale o maior incremento:
-
-| Commit | Sobe | Exemplo |
-|---|---|---|
-| `feat!:` ou rodapé `BREAKING CHANGE:` | major | `v0.3.2` → `v1.0.0` |
-| `feat:` | minor | `v0.3.2` → `v0.4.0` |
-| qualquer outro (`fix:`, `chore:`, `docs:`...) | patch | `v0.3.2` → `v0.3.3` |
-
-Como a versão cria um commit no GitHub, rode `git pull` antes do próximo push. Dá para disparar o workflow à mão na aba **Actions**.
-
 ## Custos
 
 - **Plano grátis do Gemini:** R$ 0. Uma partida de ~40 min em resolução baixa usa ~240 mil tokens, e o script divide em partes e pausa entre elas para caber nos limites.
@@ -104,10 +90,3 @@ Como a versão cria um commit no GitHub, rode `git pull` antes do próximo push.
 - A **sincronia vídeo ↔ API** é calibrada automaticamente pelas suas mortes. Na primeira partida, confira 3 timestamps do relatório no vídeo.
 - O Gemini assiste a **1 quadro por segundo**: vê bem posicionamento da mira, posição e decisões, mas **não** flick, spray ou microajuste.
 - Os Princípios iniciais são uma *semente* escrita pelo Claude e devem ser confirmados ou substituídos pelas aulas.
-
-## Próximos passos (v1.1+)
-
-- Reanalisar só os duelos com mais quadros por segundo (flick/spray), usando os horários das kills da API.
-- Aceitar link do YouTube como entrada.
-- Gráficos de evolução no perfil.
-- Lineups do Sova por mapa.
