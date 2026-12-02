@@ -1,8 +1,10 @@
 name: Versão
 
 on:
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -13,19 +15,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  versionar:
+  generate-version:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v6
         with:
-          fetch-depth: 0 # histórico completo e todas as tags
+          fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - name: Gerar nova versão baseado no Conventional Commits
+        uses: TriPSs/conventional-changelog-action@v6
+        env:
+          HUSKY: 0
         with:
-          node-version: 22
-
-      - name: Testar as regras de versão
-        run: node --test scripts/versao.test.mjs
-
-      - name: Criar e enviar as tags
-        run: node scripts/versao.mjs --aplicar
+          preset: conventionalcommits
+          skip-on-empty: false
+          release-count: 0

@@ -79,7 +79,9 @@ E o [`perfil.md`](perfil.md) é atualizado com erros recorrentes, pontos fortes,
 
 ## Versões
 
-A cada commit que chega na `main`, o GitHub Actions ([`versao.yml`](.github/workflows/versao.yml)) cria uma tag de versão. O primeiro commit é a `v0.0.0`, e a mensagem do commit ([Conventional Commits](https://www.conventionalcommits.org/pt-br/)) decide o quanto sobe:
+A cada push na `main`, o GitHub Actions ([`versao.yml`](.github/workflows/versao.yml), com a [conventional-changelog-action](https://github.com/TriPSs/conventional-changelog-action)) gera **uma** versão: atualiza o `package.json` e o `CHANGELOG.md`, faz o commit `chore(release): vX.Y.Z` e cria a tag. A base é a `v0.0.0`, no commit inicial.
+
+A mensagem dos commits ([Conventional Commits](https://www.conventionalcommits.org/pt-br/)) decide o quanto sobe. Num push com vários commits, vale o maior incremento:
 
 | Commit | Sobe | Exemplo |
 |---|---|---|
@@ -87,7 +89,7 @@ A cada commit que chega na `main`, o GitHub Actions ([`versao.yml`](.github/work
 | `feat:` | minor | `v0.3.2` → `v0.4.0` |
 | qualquer outro (`fix:`, `chore:`, `docs:`...) | patch | `v0.3.2` → `v0.3.3` |
 
-As tags são a fonte da verdade (o `version` do `package.json` não é atualizado). Para ver o que seria criado sem criar nada: `node scripts/versao.mjs`. Para baixar as tags: `git pull --tags`.
+Como a versão cria um commit no GitHub, rode `git pull` antes do próximo push. Dá para disparar o workflow à mão na aba **Actions**.
 
 ## Custos
 
