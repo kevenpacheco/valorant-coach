@@ -97,3 +97,25 @@ Formato: **ID — nome**: a regra. *Na gravação:* como o erro aparece no víde
 - **Assalto Neural (X)** logo após um abate quando a informação mudar o round (retake, posição dos atacantes).
 - **Saber ceder o site** (DEC-10): entrada pesada sem apoio → recua com vida e utilitário para o retake.
 - Jogue para atrasar e informar; morrer cedo sem atrasar nada desperdiça o setup. (POS-05)
+
+### Controlador — Astra
+> ⚠️ **Pouco confiável:** fonte extraída pelo `gemini-3.5-flash-lite`; reprocessar a aula com um modelo melhor antes de usar como base de Erro grave.
+- **Nebulosa (E) na spike** para defuse: tira do inimigo a informação de quem está na spike. *Fontes:* [frttt – Radiante analisando Platina @ 02:08](https://www.youtube.com/watch?v=_Zq97sRY3M8&t=128)
+- **Entrar na Forma Astral já em movimento** na direção da ação, para colocar a estrela mais rápido, em vez de ficar parado em lugar exposto procurando o ponto. *Fontes:* [frttt – Radiante analisando Platina @ 09:54](https://www.youtube.com/watch?v=_Zq97sRY3M8&t=594)
+- **Divisa Cósmica (X):** o frttt orienta apontar a mira para o alto antes de entrar na Forma Astral para a parede sair reta, sem deixar a mira torta na volta. *Fontes:* [frttt – Radiante analisando Platina @ 13:06](https://www.youtube.com/watch?v=_Zq97sRY3M8&t=786)
+
+### Duelista — Jett
+> ⚠️ **Pouco confiável:** fonte extraída pelo `gemini-3.5-flash-lite`; reprocessar a aula com um modelo melhor antes de usar como base de Erro grave.
+- **Brisa de Impulso (E) também é saída:** em desvantagem ou sob fogo cruzado, use para voltar à cobertura em vez de insistir no duelo. *Na gravação:* pula ou duela contra vários com o avanço disponível. *Fontes:* [frttt – Análise Ouro em Sunset @ 16:42](https://www.youtube.com/watch?v=D9z0crUwmUw&t=1002)
+
+### Iniciador — Breach
+- **Combine com a informação do time** para tomar área no padrão agressivo (ex.: recon do Sova + **Estopim (Q)** na mesma região) e entrem juntos. (DEC-09, UTIL-01) *Fontes:* [Saadhak – Aula do Capita #1 @ 07:07](https://www.youtube.com/watch?v=wme7U2R_RUI&t=427)
+
+### Sentinela — Killjoy
+- **Torreta (E) vigiando entrada distante:** deixa um lado coberto sozinha; confirmou que está limpo, avise para o time reforçar o outro. (DEC-04) *Fontes:* [Saadhak – Aula do Capita #5 @ 07:31](https://www.youtube.com/watch?v=cu_K1O0ArMs&t=451)
+- **Proativa e sabendo ceder:** valem DEC-07 (não repetir o mesmo setup passivo) e DEC-10 (ceder o bomb e jogar o retake). *Fontes:* [Saadhak – Aula do Capita #5 @ 02:38](https://www.youtube.com/watch?v=cu_K1O0ArMs&t=158)
+
+### Sentinela — Chamber
+> ⚠️ **Pouco confiável:** fonte extraída pelo `gemini-3.5-flash-lite`; reprocessar a aula com um modelo melhor antes de usar como base de Erro grave.
+- **Marca Registrada (C) + Rendezvous (E):** armadilha na entrada, Rendezvous recuado em lugar seguro, abra o ângulo e volte pelo teleporte depois do primeiro tiro. (POS-05) *Na gravação:* Rendezvous exposto, fácil de destruir; fica no ângulo depois do tiro. *Fontes:* [frttt – Do Básico ao Radiante Ep. 03 @ 01:00](https://www.youtube.com/watch?v=EDtpfx3KIlw&t=60)
+- **Segurar escondido e abrir pelo som:** espere ouvir o inimigo (passo ou utilitário) chegando e só então abra. (DEC-11) *Fontes:* [frttt – Do Básico ao Radiante Ep. 03 @ 03:19](https://www.youtube.com/watch?v=EDtpfx3KIlw&t=199)
