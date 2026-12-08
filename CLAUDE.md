@@ -67,7 +67,7 @@ Todo commit segue o [Conventional Commits 1.0.0](https://www.conventionalcommits
 A Base de Conhecimento deve contemplar **todos os agentes**, inclusive os que o Keven não joga hoje, porque em algum momento ele pode jogar com eles (pedido dele em 2026-12-02).
 - Em `/adicionar-aula`, dica concreta de qualquer agente entra no checklist do agente/papel em `conhecimento/principios.md` (crie o checklist se não existir). Não descarte por não ser Omen, Sova ou Cypher; continue filtrando o que for errado ou genérico.
 - Na análise de partida, a calibragem continua pelo agente jogado naquela partida.
-- Situação em 2026-12-02: há checklists para Omen, Sova, Cypher, Astra, Jett, Breach, Killjoy e Chamber; os de Astra, Jett e Chamber vêm do modelo lite e estão marcados como pouco confiáveis. Os demais agentes ainda não têm aula com dica concreta.
+- Situação em 2026-12-08: há checklists para Omen, Sova, Cypher, Astra, Jett, Breach, Killjoy, Chamber, Fade, Viper e Neon; os de Astra e Jett e os itens do frttt Ep. 03 no de Chamber vêm do modelo lite e estão marcados como pouco confiáveis. Os demais agentes ainda não têm aula com dica concreta.
 
 ## Regras de análise
 1. **Fato x observação.** `dados.json` é fato (vem da Riot). `log-video.json` é observação do Gemini e pode errar. Um Erro grave precisa de evidência: ou confirmada pelos dados (ex.: morte isolada, não trocada) ou uma observação concreta e plausível do vídeo. Se a evidência é fraca, diga "parece" ou deixe de fora.
