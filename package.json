@@ -17,9 +17,19 @@
     "teste": "node --test scripts/*.test.mjs",
     "mira": "node scripts/mira.mjs",
     "analisar": "node scripts/analisar.mjs",
-    "perfil": "node scripts/perfil.mjs"
+    "perfil": "node scripts/perfil.mjs",
+    "db": "docker compose up -d db",
+    "dashboard": "concurrently -k -n api,web -c red,cyan \"npm run dev -w @coach/api\" \"npm run dev -w @coach/web\"",
+    "dashboard:test": "npm test -w @coach/api && npm test -w @coach/web"
   },
   "dependencies": {
     "@google/genai": "^3.6.1"
+  },
+  "workspaces": [
+    "dashboard/api",
+    "dashboard/web"
+  ],
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
