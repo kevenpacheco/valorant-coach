@@ -65,6 +65,8 @@ Fora por enquanto: controle do OBS pelo painel e Treino como página própria.
 
 ## Visual
 
+Regras completas (tokens, componentes, padrões e acessibilidade): `docs/design-system.md`.
+
 - Tema escuro com a paleta do Valorant (vermelho ~`#FF4655`, azul-petróleo escuro ~`#0F1923`, off-white) e detalhes angulares (cantos chanfrados, linhas finas).
 - A arte (agentes, mapas, armas, Rank) vem do valorant-api.com, toda num **único módulo de recursos**, para trocar ou remover num ponto só.
 - **Fontes gratuitas parecidas:** Oswald ou Bebas Neue nos títulos, Barlow no texto. A Tungsten (Hoefler & Co) e a DIN Next são comerciais, e a Riot não pode ceder o uso.

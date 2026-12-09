@@ -1,0 +1,199 @@
+# Design system do painel
+
+Como o painel (`dashboard/web`) se parece e se comporta. Vale para toda tela nova. Por que o visual lembra o Valorant e o que dá ou não para usar da Riot: `docs/dashboard.md`, seção Visual.
+
+**Fonte da verdade:** os tokens vivem em `dashboard/web/src/index.css` (bloco `@theme`) e os componentes em `dashboard/web/src/components/ui/`. Este documento explica o porquê e as regras de uso. Para mudar um token, mude primeiro o CSS e depois atualize aqui.
+
+## Princípios
+
+1. **Familiar para quem joga, mas sem se passar pelo jogo.** Usamos a paleta escura e vermelha, as letras condensadas em caixa alta e os cortes angulares do Valorant. Logo, nome e fontes são próprios, e todas as páginas têm o aviso da Riot no rodapé.
+2. **Legível antes de bonito.** É uma ferramenta de estudo: o texto precisa ser lido com calma, e todo par de cores de texto passa no WCAG AA (ver [Contraste](#contraste)).
+3. **Fato e observação nunca se misturam.** Dado da Riot é fato, e o que o Gemini viu no vídeo é observação que pode errar (Regra de análise 1 do `CLAUDE.md`). A interface sempre mostra de onde veio cada número ou afirmação.
+4. **Um destaque por vez.** O vermelho chama atenção: um botão principal por card e um Foco por tela.
+
+## Cores
+
+| Token | Hex | Classe Tailwind | Uso |
+|---|---|---|---|
+| `ink` | `#0f1923` | `bg-ink` | Fundo da página e dos campos de formulário |
+| `surface` | `#16212c` | `bg-surface` | Cards e barra lateral |
+| `raised` | `#1f2b37` | `bg-raised` | Hover e item ativo do menu, botão secundário |
+| `line` | `#2c3a47` | `border-line` | Divisórias e bordas decorativas |
+| `field-line` | `#647482` | `border-field-line` | Borda de campos de formulário (contraste mínimo de 3:1) |
+| `bone` | `#ece8e1` | `text-bone` | Texto principal |
+| `muted` | `#8b978f` | `text-muted` | Texto secundário, rótulos e descrições |
+| `brand` | `#ff4655` | `bg-brand`, `text-brand`, `border-brand` | Ação principal, acento dos cards, **Erro**, status de falha |
+| `brand-light` | `#ff6b77` | `bg-brand-light` | Hover do botão principal (clareia em vez de escurecer, para o texto escuro continuar legível) |
+| `ok` | `#2fd4a3` | `text-ok` | Sucesso, **Acerto**, status "pronta" e "ok" |
+| `warn` | `#f5c451` | `text-warn` | Aviso, status "interrompida", algo que falta configurar |
+
+Regras:
+- Não use cor fora desta tabela. Se precisar de uma nova, crie o token no `@theme` e documente aqui.
+- Opacidade só para fundos de destaque (`bg-brand/10`, `bg-ok/10`), nunca para deixar texto mais apagado: para isso existe o `muted`.
+- O verde e o vermelho também têm significado no domínio (**Acerto** e **Erro**). Não use o vermelho só para enfeitar perto de um Achado.
+
+### Contraste
+
+Mínimos do WCAG AA: 4,5:1 para texto normal, 3:1 para texto grande (24 px, ou 18,5 px em negrito) e para bordas de componentes.
+
+| Texto sobre fundo | Razão | Pode usar em |
+|---|---|---|
+| `bone` sobre `ink`, `surface` ou `raised` | 14,5 / 13,4 / 11,8 | Qualquer texto |
+| `muted` sobre `ink` ou `surface` | 5,9 / 5,4 | Qualquer texto |
+| `muted` sobre `raised` | 4,7 | Qualquer texto (no limite) |
+| `brand` sobre `ink` ou `surface` | 5,3 / 4,9 | Qualquer texto |
+| `ok` e `warn` sobre `surface` | 8,6 / 10,0 | Qualquer texto |
+| `ink` sobre `brand` | 5,3 | Qualquer texto (é o texto do botão principal) |
+| `ink` sobre `brand-light` | 6,4 | Qualquer texto (hover do botão principal) |
+| branco sobre `brand` | 3,4 | **Só texto grande**: no botão, use `ink` |
+| `muted` a 70% sobre `ink` | 3,5 | **Não use para texto** |
+| `line` sobre `ink` ou `surface` | 1,5 / 1,4 | **Só divisória decorativa**, nunca como borda de campo |
+| `field-line` sobre `ink` ou `surface` | 3,7 / 3,4 | Borda de campo |
+
+## Tipografia
+
+| Papel | Fonte | Classes | Onde |
+|---|---|---|---|
+| Display | **Oswald** 500 e 700 | `font-display uppercase tracking-wide` | Títulos (`h1`–`h3` já vêm assim), botões, menu, logo |
+| Texto | **Barlow** 400, 500 e 600 | `font-sans` (padrão do `body`) | Todo o resto |
+| Código e dados técnicos | monoespaçada do sistema | `font-mono` | Nomes de modelo, caminhos de pasta |
+
+Oswald e Barlow substituem a Tungsten e a DIN Next, que são comerciais. Só esses pesos são carregados (`@fontsource`): para usar outro, importe-o no `index.css` antes.
+
+Escala:
+
+| Uso | Classe |
+|---|---|
+| Título da página (`h1`) | `text-3xl` |
+| Título de card (`CardTitle`) | `text-lg` |
+| Título da tela de login e cadastro | `text-2xl` |
+| Texto corrido | `text-base` |
+| Descrição, texto secundário | `text-sm text-muted` |
+| Rótulo de campo (`Label`) | `text-xs font-semibold uppercase tracking-wider text-muted` |
+| Ajuda abaixo do campo | `text-xs text-muted` |
+| Aviso da Riot no rodapé | `text-[11px]` |
+
+Números de métricas (KDA, ACS, HS%, RR) usam `tabular-nums`, para as colunas alinharem. Timestamps de vídeo sempre em `MM:SS` (ou `H:MM:SS`), como nos Relatórios.
+
+## Forma, espaço e layout
+
+- **Sem cantos arredondados.** O corte angular vem das utilidades do `index.css`:
+  - `chamfer`: corte de 10 px no canto superior direito e no inferior esquerdo. Para cards.
+  - `chamfer-sm`: o mesmo corte com 6 px. Para botões.
+- **Acento vermelho à esquerda** (`border-l-2 border-brand`) marca o que tem dono ou foco: card, item ativo do menu e alerta. Não use em mais nada.
+- **Espaço:** escala padrão do Tailwind (múltiplos de 4 px).
+  - Página: `px-10 py-8`. Card: `p-6`.
+  - Entre cards: `gap-6`. Entre campos de um formulário: `gap-4`. Entre rótulo e campo: `mb-1.5` (já no `Label`).
+- **Estrutura:**
+  - Barra lateral fixa (`sticky top-0 h-screen w-60`) com logo, menu e o e-mail com o botão Sair no pé.
+  - Conteúdo com o rodapé da Riot no fim.
+  - Larguras máximas: `max-w-sm` nas telas de login e cadastro, `max-w-5xl` nas páginas de configuração. Grade de duas colunas a partir de `lg`.
+
+## Ícones
+
+[Lucide](https://lucide.dev) (`lucide-react`), traço padrão.
+- Tamanhos: `h-4 w-4` no menu e junto de texto, `h-5 w-5` em status.
+- Ícone decorativo leva `aria-hidden`. Ícone sem texto ao lado precisa de `aria-label`.
+- Status usa ícone **e** cor, nunca só cor: `CheckCircle2` (ok), `CircleAlert` (aviso), `CircleX` (erro).
+
+## Componentes
+
+Todos em `dashboard/web/src/components/ui/`, no estilo do shadcn/ui (`cva` + `cn`). O `components.json` já está configurado, então `npx shadcn add <componente>` funciona; depois adapte o componente a estes tokens (sem `rounded`, com `chamfer`).
+
+### Button
+
+```tsx
+<Button>Salvar</Button>                              // primary (padrão)
+<Button variant="secondary">Cancelar</Button>
+<Button variant="ghost" size="sm">Remover</Button>
+```
+
+| Variante | Quando |
+|---|---|
+| `primary` | A ação principal do card ou da tela. Uma só por card. Vermelho com texto `ink` (o branco não passa no contraste). |
+| `secondary` | Ação alternativa de mesmo peso (ex.: Cancelar). |
+| `ghost` | Ação discreta ou destrutiva de baixo risco (ex.: Remover chave). |
+
+Tamanhos: `md` (40 px de altura, padrão) e `sm` (32 px, em listas e tabelas). O contorno de foco fica **dentro** do botão (`outline-offset` de -4 px), porque o corte do `chamfer-sm` esconderia um contorno por fora: `ink` no `primary`, `bone` nos outros. Enquanto a ação roda, desabilite o botão e troque o texto ("Salvando…", "Testando…").
+
+### Input, Select e Label
+
+```tsx
+<Label htmlFor="riot-name">Nome</Label>
+<Input id="riot-name" required />
+```
+
+Todo campo tem um `Label` ligado pelo `htmlFor`, e placeholder nunca substitui o rótulo. Chave de API e senha usam `type="password"` e `autoComplete="off"` (chave) ou `current-password`/`new-password` (senha).
+
+### Card
+
+```tsx
+<Card>
+  <CardTitle>Conta Riot</CardTitle>
+  <CardDescription>O Riot ID de onde vêm o Rank e as Partidas.</CardDescription>
+  {/* conteúdo */}
+</Card>
+```
+
+Um card é um assunto. Título curto e substantivo; a descrição diz para que serve, em uma frase.
+
+### Alert
+
+```tsx
+<Alert>{errorText(error)}</Alert>   // erro: role="alert"
+<Alert tone="ok">Salvo.</Alert>     // sucesso: role="status"
+```
+
+Aparece logo acima do botão que causou a mensagem.
+
+### Logo, Footer e Layout
+
+- `Logo`: mira vermelha + nome do painel (`APP_NAME`, em `dashboard/web/src/lib/app.ts`).
+- `Footer`: aviso obrigatório da Riot. Toda página tem, inclusive login e cadastro.
+- `Layout`: barra lateral + conteúdo. Item novo do menu entra no array `NAV`.
+
+## Padrões do domínio
+
+| Situação | Como mostrar |
+|---|---|
+| **Fato** (dado da Riot) | Texto normal. Quando houver dúvida de origem, uma etiqueta "Riot". |
+| **Observação** (Gemini) | Etiqueta "Gemini" ou "vídeo". Afirmação de evidência fraca escrita com "parece" (como no Relatório). |
+| **Erro** | Acento `brand`, sempre com timestamp, Princípio (id, ex.: `POS-02`) e como corrigir. |
+| **Acerto** | Acento `ok`, com timestamp e Princípio. |
+| **Foco** | Card em destaque no topo, único na tela, com o **Treino** logo abaixo. |
+| **Timestamp** | Link que abre o vídeo naquele momento. Formato `MM:SS`. |
+| **Rank** | Ícone + nome em português (do valorant-api) + RR em `text-muted`. |
+| **Status da Análise** | na fila: `muted` · rodando: `bone` com indicador de progresso · interrompida: `warn` · falhou: `brand` · pronta: `ok`. Sempre com ícone e texto. |
+| **Diagnóstico** | Um item por verificação: ícone de status, nome em negrito e a mensagem em `text-sm text-muted`. |
+| **Carregando** | "Carregando…" em `text-muted`. |
+| **Lista vazia** | Uma frase dizendo o que falta e a ação que resolve (ex.: "Nenhuma Partida analisada. Nova análise"). |
+| **Erro da API** | `Alert` com o texto traduzido do código (`errors.<code>`). Nunca mostre stack ou JSON cru. |
+
+## Textos
+
+- Todo texto da interface fica em `dashboard/web/src/i18n/pt-BR.ts` e é lido com `t('chave')`. Nada de texto solto nos componentes. Códigos que vêm da API (`errors.*`, `settings.diagnostics.codes.*`) são traduzidos com `tDynamic`.
+- Termos do domínio com inicial maiúscula e exatamente como no `GLOSSARY.md`: **Partida**, **Round**, **Análise**, **Relatório**, **Achado**, **Erro**, **Acerto**, **Foco**, **Treino**, **Princípio**, **Rank**, **Conta Riot**. Respeite o `_Avoid_` (ex.: nunca "elo", nunca "análise" no lugar de Relatório).
+- Tom: direto, em português do Brasil, em frases curtas. Diga o que fazer ("Rode npm run jogo"), não só o que deu errado.
+- Datas com `toLocaleString('pt-BR')`.
+
+## Arte do Valorant
+
+- **Só pelo `dashboard/web/src/assets/game.ts`.** Nenhum outro arquivo busca imagem do valorant-api.com. Assim dá para trocar ou remover toda a arte num ponto só, se o painel um dia for pago.
+- **Pode:** ícones e retratos de agentes, mapas, armas e Ranks.
+- **Não pode:** o logo do Valorant ou da Riot, as fontes Tungsten e DIN Next, e qualquer coisa que faça o painel parecer oficial.
+- O aviso da Riot no rodapé é obrigatório em toda página.
+
+## Acessibilidade
+
+- Contraste mínimo AA (tabela acima).
+- Foco visível em todo elemento interativo. O padrão global é `outline-2 outline-offset-2 outline-brand` no `:focus-visible`. Elemento com `chamfer` ou `chamfer-sm` precisa do contorno por dentro (ver Button), porque o `clip-path` corta o que fica do lado de fora.
+- Texto nunca com opacidade reduzida (`text-muted/70` e afins): o contraste cai abaixo do mínimo.
+- Tudo funciona pelo teclado. Ação é `<button>`, navegação é `<a>`/`NavLink`; nunca `div` clicável.
+- Status nunca só por cor (ícone + texto).
+- Mensagens dinâmicas com `role="alert"` (erro) ou `role="status"` (sucesso), já no `Alert`.
+
+## Como evoluir
+
+- **Token novo:** acrescente no `@theme` do `index.css`, depois na tabela de Cores, com o par de contraste.
+- **Componente novo:** em `components/ui/`, com `cva` para as variantes e `cn` para juntar classes; documente aqui com um exemplo e a regra de quando usar.
+- **Padrão novo do domínio** (ex.: card de Achado, linha do tempo de Rounds): desenhe uma vez, registre na tabela de Padrões do domínio e reaproveite.
