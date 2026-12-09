@@ -1,3 +1,11 @@
+## [0.4.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.3.0...v0.4.0) (2026-12-09)
+
+
+### Features
+
+* **dashboard:** adiciona a api com banco, login e configurações ([0b26fee](https://github.com/kevenpacheco/valorant-coach/commit/0b26fee5a6223bae19c46f15a2f9d5a10ae1af91))
+* **dashboard:** adiciona as telas de login, cadastro e configurações ([c863325](https://github.com/kevenpacheco/valorant-coach/commit/c8633259caad29a55f6a65338a252139a519cdc5))
+
 ## [0.3.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.2.0...v0.3.0) (2026-12-09)
 
 
