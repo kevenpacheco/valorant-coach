@@ -19,10 +19,10 @@ function esperaSugeridaMs(err) {
  * Chama o Gemini pedindo JSON no formato do schema.
  * Tenta os modelos de GEMINI_MODEL em ordem; em limite de taxa espera e tenta de novo.
  */
-export async function gerarJSON({ contents, schema, baixaResolucao = true, resolucao, tentativas = 5 }) {
+export async function gerarJSON({ contents, schema, baixaResolucao = true, resolucao, tentativas = 5, modelos = listaModelos() }) {
   const mediaResolution = resolucao ?? (baixaResolucao ? MediaResolution.MEDIA_RESOLUTION_LOW : undefined);
   let ultimoErro;
-  for (const model of listaModelos()) {
+  for (const model of modelos) {
     for (let i = 0; i < tentativas; i++) {
       try {
         const resposta = await ai().models.generateContent({

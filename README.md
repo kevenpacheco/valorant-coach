@@ -50,6 +50,8 @@ Scripts avulsos:
 | `npm run encontrar -- [video]` | Descobre qual partida da Riot corresponde à gravação |
 | `npm run dados -- <match_id>` | Baixa e resume a partida → `partidas/<pasta>/dados.json` |
 | `npm run assistir -- <video> <pasta>` | Gemini assiste o vídeo → `partidas/<pasta>/log-video.json` |
+| `npm run mira -- <pasta>` | Gemini revisa cada duelo (3 rodadas) → `partidas/<pasta>/mira-duelos.json` |
+| `npm run analisar -- <pasta>` | Relatório escrito pelo Gemini grátis, sem o Claude Code → `relatorio.md` (ou `relatorio-gemini.md`, se o primeiro já existir) |
 | `npm run aula -- <url>` | Gemini assiste uma aula → `conhecimento/aulas/` |
 | `npm run teste` | Testes da lógica interna |
 

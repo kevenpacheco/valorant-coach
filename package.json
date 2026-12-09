@@ -15,7 +15,8 @@
     "dados": "node scripts/dados-partida.mjs",
     "assistir": "node scripts/assistir.mjs",
     "teste": "node --test scripts/*.test.mjs",
-    "mira": "node scripts/mira.mjs"
+    "mira": "node scripts/mira.mjs",
+    "analisar": "node scripts/analisar.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.6.1"

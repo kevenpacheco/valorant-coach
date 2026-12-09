@@ -4,6 +4,7 @@ import { resumirPartida, timeAtacante } from './lib/resumo.mjs';
 import { dividirEmJanelas, normalizarJanela, mesclarJanelas, calibrarSincronia, eventosApiNoVideo } from './lib/log-video.mjs';
 import { lerTimestamp, formatarTimestamp } from './lib/config.mjs';
 import { consolidarRodadas } from './lib/mira.mjs';
+import { unanime, sinaisEntreRounds, nomesHabilidades, secaoDoAgente, validarRelatorio, trecho } from './lib/analise.mjs';
 
 const p = (puuid, team) => ({ puuid, name: puuid, tag: 'BR1', team });
 const jogador = (puuid, team_id, agente) => ({ puuid, name: puuid, tag: 'BR1', team_id, agent: { name: agente }, stats: { score: 500, kills: 2, deaths: 1, assists: 0, headshots: 5, bodyshots: 15, legshots: 0, damage: { dealt: 300 } } });
@@ -115,4 +116,63 @@ test('votação da mira: unânime fica, divergente vira incerto, parado fica de 
   assert.equal(c.rodadas, 3);
   assert.equal('parado_ao_atirar' in c, false);
   assert.deepEqual(c.descricao, ['d', 'd']);
+});
+
+// ---------- análise por modelo grátis (lib/analise.mjs) ----------
+
+const roundA = (numero, extra) => ({
+  numero, lado: 'defesa', resultado: 'vitória', como: 'Elimination', placar_antes: '0-0',
+  compra: { nos: 'compra completa', eles: 'compra completa', media_nos: 4000, media_eles: 4000 },
+  minha_economia: { arma: 'Vandal' }, plant: null, minha_morte: null, meus_abates: [], kills: [], ...extra,
+});
+const morte = (t_ms, extra) => ({ t: `0:${String(t_ms / 1000).padStart(2, '0')}`, t_ms, por: 'Jett (inimigo)', de_onde: 'A Link', isolada: false, aliado_mais_proximo_m: 10, primeira_morte_do_round: false, ...extra });
+const dadosA = {
+  eu: { kda: '3/4/7', habilidades_usadas: { grenade: 0, ability1: 3, ability2: 10, ultimate: 0 } },
+  aliados: [{ kda: '10/5/2' }, { kda: '5/5/9' }],
+  rounds: [
+    roundA(1, { resultado: 'derrota', minha_morte: morte(30000, { isolada: true }) }),
+    roundA(2, { resultado: 'derrota', compra: { nos: 'compra completa', eles: 'eco', media_nos: 4500, media_eles: 900 }, minha_morte: morte(25000), kills: [{ t: '0:20', t_ms: 20000, matador: 'Fade (inimigo)', vitima: 'Sova (aliado)' }] }),
+    roundA(3, { resultado: 'derrota', plant: { t_ms: 40000, site: 'B', por: 'Clove (inimigo)' }, minha_morte: morte(50000, { aliado_mais_proximo_m: null }) }),
+    roundA(4, { meus_abates: [{ t_ms: 10000, vitima: 'Raze (inimigo)', de_onde: 'Meio' }], minha_morte: morte(13000) }),
+    roundA(5),
+    roundA(6),
+  ],
+};
+const logA = { eventos_api_no_video: [{ round: 1, tipo: 'morte', t_video: '01:10' }], rounds: [{ numero: 1, eventos: [{ t: '00:50' }], observacoes: [] }] };
+
+test('unanime só aceita votos iguais', () => {
+  assert.equal(unanime(['cabeca', 'cabeca', 'cabeca']), 'cabeca');
+  assert.equal(unanime(['cabeca', 'peito', 'cabeca']), 'incerto');
+  assert.equal(unanime(undefined), 'incerto');
+});
+
+test('sinais entre rounds: derrotas com morte, vantagem de compra, retake, re-peek, sequências e habilidades', () => {
+  const s = sinaisEntreRounds(dadosA, logA, { C: 'Passos Tenebrosos', X: 'Salto das Sombras' }).join('\n');
+  assert.match(s, /Rounds perdidos pelo time: 3\. Em 3 deles eu morri \(R1 \[01:10\] isolada, R2, R3\)/);
+  assert.match(s, /R2 PERDIDO COM VANTAGEM DE COMPRA/);
+  assert.match(s, /Sequência de 3 derrotas \(R1–R3\): eu morri em 3/);
+  assert.match(s, /Sequência de 3 vitórias \(R4–R6\): eu morri em 1/);
+  assert.match(s, /R3 morri NO RETAKE: 10 s depois do plant no B; aliados vivos \(contando eu\): 5\. Aliado mais próximo: nenhum aliado vivo/);
+  assert.match(s, /R4: morri 3 s depois do meu abate/);
+  assert.match(s, /Habilidades nunca usadas na partida: C \(Passos Tenebrosos\), X \(Salto das Sombras\)/);
+  assert.match(s, /Assistências: 7 minhas; a maior entre os aliados foi 9/);
+});
+
+test('secaoDoAgente e nomesHabilidades leem agentes.md', () => {
+  const md = '### Omen\nTexto.\n- **C — Passos Tenebrosos**: ...\n- **X — Salto das Sombras**: ...\n\n### Viper\n- **C — Veneno**: ...';
+  const sec = secaoDoAgente(md, 'Omen');
+  assert.ok(!sec.includes('Viper'));
+  assert.deepEqual(nomesHabilidades(sec), { C: 'Passos Tenebrosos', X: 'Salto das Sombras' });
+  assert.equal(secaoDoAgente(md, 'Sova'), '');
+});
+
+test('validarRelatorio acusa id e timestamp que não existem', () => {
+  const v = validarRelatorio('Erro em [01:11] (POS-02) e em [09:59] (POS-99).', { principiosMd: '- **POS-02 — x**', timestamps: ['01:10', '00:50'] });
+  assert.deepEqual(v.ids_inventados, ['POS-99']);
+  assert.deepEqual(v.timestamps_sem_base, ['09:59']);
+});
+
+test('trecho corta entre títulos', () => {
+  assert.equal(trecho('# A\nx\n## B\ny\n## C\nz', '## B', '## C'), '## B\ny');
+  assert.equal(trecho('# A\n## B\ny', '## B'), '## B\ny');
 });
