@@ -49,7 +49,7 @@ Cruze as fontes (regras em `CLAUDE.md`):
 1. **<defeito>** — [MM:SS] (também MM:SS...): o que se vê e quantos duelos (<ID>).
 ### Como melhorar o ponto mais fraco
 Um defeito só (o que mais se repete e mais vira morte): a regra, um treino concreto (duração, onde) e o critério de sucesso em número, para comparar na próxima análise.
-> Limite: diga o que o Gemini não consegue ver com confiança (com 1 quadro por segundo, "atirou parado" e controle de recuo não são confiáveis; altura e pré-mira são). Descarte duelos com `duelo_visivel: false` ou `confianca: baixa`.
+> Limite: diga o que o Gemini não consegue ver com confiança. A revisão de mira usa 5 quadros por segundo, com pouco detalhe por quadro: "atirou parado" e controle de recuo não são confiáveis. Altura e pré-mira só valem quando as 3 rodadas concordam (`votos`); o que divergiu é "incerto" e não entra na contagem. Descarte duelos com `duelo_visivel: false` ou `confianca: baixa`.
 
 ## Erros que mais custaram
 ### 1. <título curto> — [MM:SS] (também em MM:SS, MM:SS)
