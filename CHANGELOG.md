@@ -1,3 +1,10 @@
+## [0.3.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.2.0...v0.3.0) (2026-12-09)
+
+
+### Features
+
+* **perfil:** gera o perfil e o rounds.md em código a partir do historico.json ([34fe3a0](https://github.com/kevenpacheco/valorant-coach/commit/34fe3a05cfff1f7a005b1c89e45326501e3b96c0))
+
 ## [0.2.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.1.5...v0.2.0) (2026-12-09)
 
 
