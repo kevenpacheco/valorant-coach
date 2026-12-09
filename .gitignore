@@ -4,3 +4,4 @@ partidas/
 *.mp4
 *.mkv
 *.mov
+dashboard/web/dist/

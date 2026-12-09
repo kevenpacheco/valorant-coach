@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+@import '@fontsource/oswald/500.css';
+@import '@fontsource/oswald/700.css';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+
+/* Paleta inspirada no Valorant. Oswald e Barlow são substitutas gratuitas da
+   Tungsten e da DIN Next (comerciais): ver docs/dashboard.md. */
+@theme {
+  --color-ink: #0f1923;
+  --color-surface: #16212c;
+  --color-raised: #1f2b37;
+  --color-line: #2c3a47;
+  --color-field-line: #647482;
+  --color-bone: #ece8e1;
+  --color-muted: #8b978f;
+  --color-brand: #ff4655;
+  --color-brand-light: #ff6b77;
+  --color-ok: #2fd4a3;
+  --color-warn: #f5c451;
+
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-ink font-sans text-bone antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display uppercase tracking-wide;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility chamfer {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+@utility chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
