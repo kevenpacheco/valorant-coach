@@ -55,3 +55,18 @@ npm run teste                      # lógica interna
 npm run encontrar                  # acha sua última partida pela gravação mais recente
 ```
 Depois, no Claude Code dentro desta pasta: `/analisar-partida`.
+
+## 5. Painel web (em construção, ver `docs/dashboard.md`)
+
+Precisa do Docker Desktop.
+
+```
+npm install          # instala também a API e o front (workspaces)
+npm run db           # sobe o Postgres (docker compose, porta 5433)
+npm run dashboard    # API em 127.0.0.1:3001 e painel em http://127.0.0.1:5173
+```
+
+- No `.env`, o painel usa `DATABASE_URL` e `DASHBOARD_SECRET_KEY` (veja o `.env.example`). A chave mestra criptografa as chaves de API salvas no painel: se ela mudar, cadastre as chaves de novo.
+- No primeiro acesso, o painel pede o cadastro: essa conta vira a dona, e o cadastro fecha. Depois, preencha em **Configurações** a Conta Riot e as chaves, e rode o **Diagnóstico**.
+- Esqueceu a senha: `npx tsx dashboard/api/src/cli/reset-password.ts seu@email` (na raiz do projeto).
+- Testes do painel: `npm run dashboard:test` (o Postgres precisa estar rodando; os testes usam o banco `coach_test`).
