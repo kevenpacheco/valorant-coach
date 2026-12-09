@@ -1,3 +1,15 @@
+## [0.2.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.1.5...v0.2.0) (2026-12-09)
+
+
+### Features
+
+* **analise:** adiciona análise grátis pelo gemini sem o claude code ([89af99a](https://github.com/kevenpacheco/valorant-coach/commit/89af99a94332a5d672defb2ae346db58f0c74d0d))
+
+
+### Bug Fixes
+
+* **skills:** corrige o limite de quadros por segundo da mira na skill ([daef750](https://github.com/kevenpacheco/valorant-coach/commit/daef750c95cc9c7fa3975929cec256e8af26c640))
+
 ## [0.1.5](https://github.com/kevenpacheco/valorant-coach/compare/v0.1.4...v0.1.5) (2026-12-09)
 
 ## [0.1.4](https://github.com/kevenpacheco/valorant-coach/compare/v0.1.3...v0.1.4) (2026-12-08)
