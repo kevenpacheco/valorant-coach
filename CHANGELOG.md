@@ -1,3 +1,5 @@
+## [0.1.5](https://github.com/kevenpacheco/valorant-coach/compare/v0.1.4...v0.1.5) (2026-12-09)
+
 ## [0.1.4](https://github.com/kevenpacheco/valorant-coach/compare/v0.1.3...v0.1.4) (2026-12-08)
 
 ## [0.1.3](https://github.com/kevenpacheco/valorant-coach/compare/v0.1.2...v0.1.3) (2026-12-02)
