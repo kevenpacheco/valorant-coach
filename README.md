@@ -51,7 +51,8 @@ Scripts avulsos:
 | `npm run dados -- <match_id>` | Baixa e resume a partida → `partidas/<pasta>/dados.json` |
 | `npm run assistir -- <video> <pasta>` | Gemini assiste o vídeo → `partidas/<pasta>/log-video.json` |
 | `npm run mira -- <pasta>` | Gemini revisa cada duelo (3 rodadas) → `partidas/<pasta>/mira-duelos.json` |
-| `npm run analisar -- <pasta>` | Relatório escrito pelo Gemini grátis, sem o Claude Code → `relatorio.md` (ou `relatorio-gemini.md`, se o primeiro já existir) |
+| `npm run analisar -- <pasta>` | Relatório escrito pelo Gemini grátis, sem o Claude Code → `relatorio.md`, `rounds.md` e o perfil atualizado (se já houver `relatorio.md`, grava `relatorio-gemini.md` à parte e não mexe no perfil) |
+| `npm run perfil -- [pasta]` | Registra a partida (do `achados.json`) no `historico.json` e regenera o `perfil.md`; sem pasta, só regenera |
 | `npm run aula -- <url>` | Gemini assiste uma aula → `conhecimento/aulas/` |
 | `npm run teste` | Testes da lógica interna |
 

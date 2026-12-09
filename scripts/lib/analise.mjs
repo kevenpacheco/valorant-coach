@@ -146,6 +146,45 @@ export function cruzarMaterial({ dados, log, mira = [], nomes = {} }) {
   return L.join('\n');
 }
 
+const capitalizar = (s = '') => s.charAt(0).toUpperCase() + s.slice(1);
+const cel = (s) => String(s ?? '').replace(/\|/g, '/').replace(/\n+/g, ' ');
+const curto = (s = '', n = 160) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+
+/** rounds.md montado em código: uma linha por round, com os timestamps do vídeo. */
+export function roundsMd(dados, log) {
+  const p = dados.partida;
+  const L = [
+    `# Rounds · ${p.mapa} · ${dados.eu.agente} · ${new Date(p.inicio).toLocaleDateString('pt-BR')} (${p.placar})`,
+    '',
+    'Timestamps são do vídeo (MM:SS). Compra = sua arma e colete · média de crédito do time contra a do inimigo. Observações marcadas "(vídeo)" vêm do Gemini e podem errar.',
+    '',
+    '| R | Lado | Compra | Resultado | O que você fez | Observação principal |',
+    '|---|---|---|---|---|---|',
+  ];
+  for (const r of dados.rounds) {
+    const ev = (log.eventos_api_no_video ?? []).filter((e) => e.round === r.numero).sort((a, b) => a.t_video.localeCompare(b.t_video));
+    const meus = ev.filter((e) => e.tipo !== 'plant' || e.descricao.includes('VOCÊ')).map((e) => `${e.descricao.replace(/^Você /, '')} [${e.t_video}]`);
+    const fez = meus.length ? capitalizar(meus.join('; ')) : r.minha_morte ? `Morreu aos ${r.minha_morte.t} do round` : 'Sobreviveu, sem abates';
+
+    const obs = [];
+    const m = r.minha_morte;
+    if (m?.primeira_morte_do_round) obs.push('**first death**');
+    if (m?.isolada) obs.push(m.aliado_mais_proximo_m == null ? '**isolada** (nenhum aliado vivo)' : `**isolada** (aliado a ${m.aliado_mais_proximo_m} m)`);
+    if (m && !m.foi_trocada) obs.push('não trocada');
+    if (m && r.lado === 'defesa' && r.plant?.por?.includes('inimigo') && m.t_ms > r.plant.t_ms) obs.push(`morte no retake, ${Math.round((m.t_ms - r.plant.t_ms) / 1000)} s depois do plant`);
+    if (m && (r.meus_abates ?? []).some((k) => m.t_ms - k.t_ms > 0 && m.t_ms - k.t_ms <= 5000)) obs.push('morreu logo depois do próprio abate');
+    if (nivelCompra(r.compra?.nos) > nivelCompra(r.compra?.eles) && r.resultado === 'derrota') obs.push('**perdido com vantagem de compra**');
+    const lr = log.rounds?.find((x) => x.numero === r.numero);
+    const principal = [...(lr?.observacoes ?? [])].sort((a, b) => (b.gravidade ?? 0) - (a.gravidade ?? 0) || Number(b.avaliacao === 'erro') - Number(a.avaliacao === 'erro'))[0];
+    if (principal) obs.push(`(vídeo) ${curto(principal.descricao)}`);
+
+    const e = r.minha_economia ?? {};
+    const compra = `${e.arma ?? '?'}${e.colete ? ` + ${e.colete}` : ''} · ${r.compra.media_nos} (${r.compra.nos}) x ${r.compra.media_eles} (${r.compra.eles})`;
+    L.push(`| ${r.numero} | ${capitalizar(r.lado)} | ${cel(compra)} | ${capitalizar(r.resultado)} | ${cel(fez)} | ${cel(obs.join('; ') || '-')} |`);
+  }
+  return L.join('\n') + '\n';
+}
+
 /** Timestamps MM:SS que aparecem nas fontes da partida. */
 export function timestampsDasFontes(log, mira = []) {
   const ts = new Set();
@@ -182,4 +221,15 @@ export const REGRAS_DO_MODELO = `## Regras para usar o material cruzado
 - Na seção Mira, conte só o que foi unânime nas rodadas do Gemini; "incerto" não entra na contagem de cabeça, peito ou quina. Use o HS% e os acertos da Riot como confirmação.
 - Use só timestamps que aparecem no material, no formato [MM:SS].
 - Termine com um Foco só (um hábito) e um Treino com critério de sucesso em número.
-- Responda SOMENTE com o conteúdo do relatorio.md em Markdown, seguindo o modelo.`;
+- O campo \`relatorio\` traz o conteúdo completo do relatorio.md em Markdown, seguindo o modelo.`;
+
+/** Como preencher os campos estruturados que alimentam o historico.json. */
+export const REGRAS_DOS_ACHADOS = `## Campos para o histórico (além de \`relatorio\`)
+- \`foco\`: o mesmo Foco do relatório, numa frase.
+- \`erros\`: os mesmos Erros do relatório, mais o defeito principal da seção Mira. Para cada um:
+  - \`id\`: o id de um erro já registrado (lista "HISTÓRICO" abaixo) quando for o mesmo problema de fundo, mesmo com outras palavras; senão "novo". Não crie um "novo" para algo que já está na lista.
+  - \`nome\`: nome curto e geral, sem números (ex.: "Morrer longe do time, sem troca").
+  - \`detalhe\`: o que aconteceu nesta partida, com o número que permite comparar (ex.: "6 mortes isoladas, 1 trocada").
+  - \`principios\`: os ids de Princípio citados.
+- \`fortes\`: os mesmos Acertos do relatório, no mesmo formato (ids F1, F2...).
+- Na seção "Comparado ao seu histórico" do relatório, use as contagens do HISTÓRICO: diga o que se repetiu, o que é novo e o que melhorou (sumiu nesta partida).`;

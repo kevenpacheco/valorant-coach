@@ -73,11 +73,12 @@ Exercício concreto, duração e critério de sucesso.
 ## 7. Escrever `<pasta>/rounds.md`
 Uma linha por round: número, lado, compra, resultado, o que você fez (abates/morte com timestamp), observação principal.
 
-## 8. Atualizar `perfil.md`
-- Adicione a partida em "Histórico" (data, mapa, agente, resultado, KDA, link para o relatório).
-- Atualize "Erros recorrentes" (contagem de partidas em que apareceu, última vez) e "Pontos fortes". Inclua sempre a linha de **Mira** com o número que permite comparar (ex.: "mira no peito em 9/16 duelos").
-- Atualize "Foco atual" se mudou.
-- Atualize "Médias" com as últimas partidas.
+## 8. Registrar no histórico e atualizar `perfil.md`
+O perfil é gerado a partir do `historico.json`: o código conta recorrências, tendências e médias. Não edite à mão as seções Foco atual, Erros recorrentes, Pontos fortes, Médias e Histórico, porque elas são sobrescritas. Nota livre vai em outra seção (ex.: "## Notas do coach").
+- Escreva `<pasta>/achados.json` (formato no topo de `scripts/lib/historico.mjs`), com `"analise": "claude"`, o Foco, os Erros do relatório mais o defeito principal da Mira, e os Acertos em `fortes`.
+  - `id`: reaproveite o id de `historico.json` (E1, F2...) quando for o mesmo problema de fundo, mesmo com outras palavras; senão use `"novo"`.
+  - `detalhe`: o número que permite comparar (ex.: "mira no peito em 9/16 duelos", "6 mortes isoladas, 1 trocada").
+- Rode `node scripts/perfil.mjs "<pasta>"`. Reanalisar a mesma partida substitui o registro anterior.
 
 ## 9. Responder ao Keven
 No chat: resumo de 3 linhas, o ponto mais fraco da mira, os Erros nº 1 e 2 com timestamp, o Foco, e o caminho do `relatorio.md`.

@@ -4,7 +4,8 @@ import { resumirPartida, timeAtacante } from './lib/resumo.mjs';
 import { dividirEmJanelas, normalizarJanela, mesclarJanelas, calibrarSincronia, eventosApiNoVideo } from './lib/log-video.mjs';
 import { lerTimestamp, formatarTimestamp } from './lib/config.mjs';
 import { consolidarRodadas } from './lib/mira.mjs';
-import { unanime, sinaisEntreRounds, nomesHabilidades, secaoDoAgente, validarRelatorio, trecho } from './lib/analise.mjs';
+import { unanime, sinaisEntreRounds, nomesHabilidades, secaoDoAgente, validarRelatorio, trecho, roundsMd } from './lib/analise.mjs';
+import { registrarPartida, recorrencia, medias, secoesDoPerfil, aplicarSecoes, catalogoParaPrompt } from './lib/historico.mjs';
 
 const p = (puuid, team) => ({ puuid, name: puuid, tag: 'BR1', team });
 const jogador = (puuid, team_id, agente) => ({ puuid, name: puuid, tag: 'BR1', team_id, agent: { name: agente }, stats: { score: 500, kills: 2, deaths: 1, assists: 0, headshots: 5, bodyshots: 15, legshots: 0, damage: { dealt: 300 } } });
@@ -175,4 +176,62 @@ test('validarRelatorio acusa id e timestamp que não existem', () => {
 test('trecho corta entre títulos', () => {
   assert.equal(trecho('# A\nx\n## B\ny\n## C\nz', '## B', '## C'), '## B\ny');
   assert.equal(trecho('# A\n## B\ny', '## B'), '## B\ny');
+});
+
+// ---------- histórico e perfil (lib/historico.mjs) ----------
+const dadosPartida = (id, inicio, kda, extra = {}) => ({
+  partida: { id, inicio, mapa: 'Ascent', resultado: 'vitória', placar: '13-9' },
+  eu: { agente: 'Omen', kda, acs: 200, adr: 130, hs_pct: 20, first_deaths: 2, mortes: Number(kda.split('/')[1]), mortes_trocadas: 2, mortes_isoladas: 4, ...extra },
+});
+const ids = new Set(['POS-02', 'MIRA-01', 'UTIL-01']);
+
+test('histórico: ids novos, reaproveitados, ids de Princípio inválidos e partida repetida', () => {
+  let h = registrarPartida(null, { dados: dadosPartida('m1', '2026-11-10T22:00:00Z', '10/10/5'), pasta: 'partidas/a', idsValidos: ids,
+    achados: { analise: 'claude', foco: 'Jogar perto do time', erros: [{ id: 'novo', nome: 'Morrer isolado', detalhe: '6 isoladas', principios: ['POS-02', 'XYZ-99'] }, { id: 'novo', nome: 'Mira no peito', detalhe: 'HS 18%', principios: ['MIRA-01'] }], fortes: [{ id: 'novo', nome: 'Smokes', detalhe: '40 smokes', principios: ['UTIL-01'] }] } });
+  assert.deepEqual(Object.keys(h.catalogo.erros), ['E1', 'E2']);
+  assert.deepEqual(h.catalogo.erros.E1.principios, ['POS-02']);
+
+  const segunda = { analise: 'gemini', foco: 'Mira na cabeça', erros: [{ id: 'E1', nome: 'outro nome', detalhe: '3 isoladas', principios: ['POS-02'] }, { id: 'E9', nome: 'Faca na mão', detalhe: 'R6', principios: [] }], fortes: [] };
+  h = registrarPartida(h, { dados: dadosPartida('m2', '2026-11-12T22:00:00Z', '20/8/3'), pasta: 'partidas/b', idsValidos: ids, achados: segunda });
+  assert.equal(h.catalogo.erros.E1.nome, 'Morrer isolado'); // id reaproveitado mantém o nome
+  assert.equal(h.catalogo.erros.E3.nome, 'Faca na mão'); // id inexistente vira novo
+  h = registrarPartida(h, { dados: dadosPartida('m2', '2026-11-12T22:00:00Z', '20/8/3'), pasta: 'partidas/b', idsValidos: ids, achados: segunda });
+  assert.equal(h.partidas.length, 2); // reanalisar substitui
+  assert.deepEqual(Object.keys(h.catalogo.erros), ['E1', 'E2', 'E3']); // sem órfãos nem ids andando
+
+  const erros = Object.fromEntries(recorrencia(h, 'erros').map((e) => [e.id, e]));
+  assert.equal(erros.E1.tendencia, 'repetiu (2 seguidas)');
+  assert.equal(erros.E1.ultimoDetalhe, '3 isoladas');
+  assert.equal(erros.E2.tendencia, 'melhorou: não apareceu nas últimas 1');
+  assert.equal(erros.E3.tendencia, 'novo');
+  assert.equal(recorrencia(h, 'fortes')[0].tendencia, 'não apareceu nas últimas 1');
+  assert.deepEqual(medias(h), { partidas: 2, kda: '15/9/4', acs: 200, adr: 130, hs_pct: 20, first_deaths: 2, trocadas: '4/18', isoladas: 4 });
+  assert.match(catalogoParaPrompt(h), /E1: Morrer isolado \(POS-02\) · em 2 de 2 partidas/);
+});
+
+test('perfil: troca só as seções geradas e preserva as outras', () => {
+  const h = registrarPartida(null, { dados: dadosPartida('m1', '2026-11-10T22:00:00Z', '10/10/5'), pasta: 'partidas/a', idsValidos: ids,
+    achados: { analise: 'gemini', foco: 'Jogar perto do time', erros: [{ id: 'novo', nome: 'Morrer isolado', detalhe: '6 isoladas', principios: ['POS-02'] }], fortes: [] } });
+  const antes = '# Perfil\n\n## Quem é\n- Rank: Ouro\n\n## Foco atual\nvelho\n\n## Notas do coach\nminha nota\n\n## Médias (últimas 3)\nvelha\n';
+  const md = aplicarSecoes(antes, secoesDoPerfil(h));
+  assert.match(md, /## Quem é\n- Rank: Ouro/);
+  assert.match(md, /## Notas do coach\nminha nota/);
+  assert.match(md, /## Foco atual\n\*\*Jogar perto do time\*\* \(definido em/);
+  assert.ok(!md.includes('velho') && !md.includes('velha'));
+  assert.match(md, /\| \*\*Morrer isolado\*\*: 6 isoladas \| POS-02 \| 1 de 1 \|/);
+  assert.match(md, /## Histórico\n\| Data/);
+  assert.equal(aplicarSecoes(md, secoesDoPerfil(h)), md); // idempotente
+  assert.match(aplicarSecoes('', secoesDoPerfil(h)), /^# Perfil do Jogador\n\n## Quem é/);
+});
+
+test('rounds.md: uma linha por round com timestamps e sinais', () => {
+  const dados = { ...dadosA, partida: { mapa: 'Ascent', inicio: '2026-11-10T22:00:00Z', placar: '3-3' }, eu: { ...dadosA.eu, agente: 'Omen' } };
+  const md = roundsMd(dados, { ...logA, eventos_api_no_video: [{ round: 1, tipo: 'morte', t_video: '01:10', descricao: 'Você morreu para Jett (inimigo) (Vandal) em A Link' }], rounds: [{ numero: 1, observacoes: [{ gravidade: 3, avaliacao: 'erro', descricao: 'Peek seco' }] }] });
+  const linhas = md.split('\n').filter((l) => /^\| \d/.test(l));
+  assert.equal(linhas.length, 6);
+  assert.match(linhas[0], /Morreu para Jett \(inimigo\) \(Vandal\) em A Link \[01:10\]/);
+  assert.match(linhas[0], /\*\*isolada\*\*.*não trocada.*\(vídeo\) Peek seco/);
+  assert.match(linhas[1], /perdido com vantagem de compra/);
+  assert.match(linhas[2], /morte no retake, 10 s depois do plant/);
+  assert.match(linhas[3], /morreu logo depois do próprio abate/);
 });

@@ -1,0 +1,154 @@
+{
+  "versao": 1,
+  "catalogo": {
+    "erros": {
+      "E1": {
+        "nome": "Morrer longe do time, sem troca",
+        "principios": [
+          "POS-02",
+          "DEC-01",
+          "POS-03"
+        ]
+      },
+      "E2": {
+        "nome": "Retake sozinho ou cedo demais, sem utilitário",
+        "principios": [
+          "DEC-10",
+          "DEC-02",
+          "UTIL-01"
+        ]
+      },
+      "E3": {
+        "nome": "Peek aberto no ataque, sem utilitário nem checar cantos",
+        "principios": [
+          "DEC-09",
+          "DEC-03",
+          "POS-04"
+        ]
+      },
+      "E4": {
+        "nome": "Mira fora da cabeça",
+        "principios": [
+          "MIRA-01",
+          "MIRA-02"
+        ]
+      },
+      "E5": {
+        "nome": "Atirar andando",
+        "principios": [
+          "MOV-01"
+        ]
+      }
+    },
+    "fortes": {
+      "F1": {
+        "nome": "Smokes do Omen em todo round e muita contribuição de utilitário",
+        "principios": [
+          "UTIL-01"
+        ]
+      },
+      "F2": {
+        "nome": "Mira sem tiros na perna",
+        "principios": [
+          "MIRA-01"
+        ]
+      },
+      "F3": {
+        "nome": "Rende com rifle e perto do time",
+        "principios": [
+          "POS-02"
+        ]
+      }
+    }
+  },
+  "partidas": [
+    {
+      "id": "ac367d30-932b-4f2e-831b-0e7d0e3713ba",
+      "pasta": "partidas/2026-11-13-2153-corrode",
+      "data": "13/11/2026",
+      "inicio": "2026-11-14T00:53:46.56Z",
+      "mapa": "Corrode",
+      "agente": "Omen",
+      "resultado": "vitória",
+      "placar": "13-7",
+      "kda": "6/11/13",
+      "acs": 101,
+      "adr": 71,
+      "hs_pct": 19,
+      "first_deaths": 1,
+      "mortes": 11,
+      "mortes_trocadas": 1,
+      "mortes_isoladas": 6,
+      "analise": "claude",
+      "relatorio": "partidas/2026-11-13-2153-corrode/relatorio.md",
+      "foco": "Antes de abrir qualquer ângulo ou rotacionar, conferir no minimapa se há um aliado a ≤15 m; se não houver, esperar ou recuar para uma posição coberta.",
+      "erros": [
+        {
+          "id": "E1",
+          "detalhe": "6 mortes isoladas, 1 trocada, 0 trocas feitas",
+          "principios": [
+            "POS-02",
+            "DEC-01",
+            "POS-03"
+          ]
+        },
+        {
+          "id": "E2",
+          "detalhe": "R4, R6 e R7: entrou no site depois do plant sem apoio",
+          "principios": [
+            "DEC-10",
+            "DEC-02",
+            "UTIL-01"
+          ]
+        },
+        {
+          "id": "E3",
+          "detalhe": "R16 de compra completa contra força perdido com 3 mortes em 2 s no A Pátio",
+          "principios": [
+            "DEC-09",
+            "DEC-03",
+            "POS-04"
+          ]
+        },
+        {
+          "id": "E4",
+          "detalhe": "em 6 duelos conferidos por você, a mira estava na cabeça em só 1 (15:13, um abate). Nos outros: 4 no peito (02:24, 08:23, 24:42, 27:24) e 1 fora do alvo (26:34). Bate com o HS% de 19% (Riot). As contagens do Gemini (\"9/16\", \"8/16\") não se sustentaram",
+          "principios": [
+            "MIRA-01",
+            "MIRA-02"
+          ]
+        },
+        {
+          "id": "E5",
+          "detalhe": "2 de 6 duelos conferidos por você (02:24 com Bulldog a 57 m; 26:34 com Phantom), e os dois viraram morte. O Gemini não detecta movimento",
+          "principios": [
+            "MOV-01"
+          ]
+        }
+      ],
+      "fortes": [
+        {
+          "id": "F1",
+          "detalhe": "38 usos de E em 20 rounds; 13 assistências, mais que qualquer aliado",
+          "principios": [
+            "UTIL-01"
+          ]
+        },
+        {
+          "id": "F2",
+          "detalhe": "zero tiros na perna (Riot). Os 3 duelos em que o Gemini viu, de forma unânime, a mira na cabeça (01:38, 04:16 e 15:13) incluem 2 abates",
+          "principios": [
+            "MIRA-01"
+          ]
+        },
+        {
+          "id": "F3",
+          "detalhe": "de R8 a R12, 1 morte em 5 rounds e 5 vitórias seguidas",
+          "principios": [
+            "POS-02"
+          ]
+        }
+      ]
+    }
+  ]
+}
