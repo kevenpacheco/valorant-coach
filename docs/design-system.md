@@ -91,7 +91,7 @@ Números de métricas (KDA, ACS, HS%, RR) usam `tabular-nums`, para as colunas a
 
 ## Desenho no Penpot
 
-Projeto **Valorant Coach**, arquivo [**Painel**](https://design.penpot.app/?screen=workspace&team-id=9f31952d-2d54-8169-8006-087dd5a6f21a&file-id=b91b2e38-9f03-8106-8009-134a456bdac1&page-id=b91b2e38-9f03-8106-8009-134a456bdac2) (o link abre o editor e exige login no Penpot; para um cliente, gere o link pelo **Share** do modo de visualização): a página "Design System" tem tokens, componentes e padrões; a página "Partida" tem a tela de detalhe, desenhada antes do código. Se o Penpot e este documento divergirem, vale o documento (e, para tokens e componentes já implementados, o código).
+Projeto **Valorant Coach**, arquivo [**Painel**](https://design.penpot.app/?screen=workspace&team-id=9f31952d-2d54-8169-8006-087dd5a6f21a&file-id=b91b2e38-9f03-8106-8009-134a456bdac1&page-id=b91b2e38-9f03-8106-8009-134a456bdac2) (o link abre o editor e exige login no Penpot; para um cliente, gere o link pelo **Share** do modo de visualização): a página "Design System" tem tokens, componentes e padrões; a página "Screens" tem as telas (Início, Análises, Partida e Perfil), desenhadas antes do código. Se o Penpot e este documento divergirem, vale o documento (e, para tokens e componentes já implementados, o código).
 
 ## Ícones
 
@@ -179,7 +179,10 @@ Aparece logo acima do botão que causou a mensagem.
 | **Vídeo da Partida** | Player na largura do conteúdo, fundo preto, acima dos Achados. O timestamp leva o player àquele momento. |
 | **Mira** | Uma frase de resumo, dizendo de onde vêm os números, e a tabela Tempo · Movimento · Altura da mira. |
 | **Rounds** | Faixa com um quadrado por Round: número e `V`/`D`, em `ok` ou `brand` sobre o fundo a 10% (letra e cor, nunca só cor). Abaixo, a legenda dos lados e a tabela Round · Tempo · Sua morte, com os Rounds perdidos em que você morreu. |
-| **Tabela** | Cabeçalho no estilo de `Label`, linhas em `text-sm` alternando `bg-surface` e o fundo da página. Sem bordas. |
+| **Tabela** | Cabeçalho no estilo de `Label`, linhas em `text-sm` alternando `bg-surface` e o fundo da página. Sem bordas. Linha de grupo (ex.: categoria de Princípio) em `bg-raised`, com o nome em `font-display` caixa alta. |
+| **Tendência de Erro ou Acerto** | Ícone e texto: "melhorando" (`ok`, `TrendingUp`), "piorando" (`brand`, `TrendingDown`), "igual" (`muted`, `Minus`) e "primeira vez" (`muted`, `Plus`). A palavra fala do jogador, não da frequência: um Erro que aparece menos está "melhorando". |
+| **Gráfico de Evolução** | Um card por métrica (sem acento), um eixo só: rótulo, valor da última Partida e média. Linha `bone` de 2 px, marcas de 8 px ou mais, grade `line`, datas no eixo. Nada de `brand` ou `ok` na linha. Dica ao passar o mouse: data, mapa e valor. |
+| **Linha do tempo dos Focos** | Do mais novo para o mais antigo: marcador quadrado (`brand` no atual, `field-line` nos outros), data e mapa em que foi definido, o Foco e quantas Partidas durou. |
 
 ### Página Partida
 
@@ -195,6 +198,18 @@ Conteúdo com 960 px de largura máxima, centralizado, com `gap-6` entre os bloc
 8. Mira.
 9. Rounds.
 10. Rodapé da Riot.
+
+### Página Perfil
+
+Conteúdo com 960 px de largura, com `gap-6` entre os blocos, nesta ordem:
+
+1. Título, com a Conta Riot (Rank e RR) à direita.
+2. Um card por agente: retrato, número de Partidas, vitórias e derrotas.
+3. **Foco** com o **Treino**.
+4. **Erros** e **Acertos** numa tabela agrupada pelas 7 categorias de Princípio: nome com o detalhe da última vez, Princípios, em quantas Partidas apareceu, última vez e tendência. Cada Erro ou Acerto entra uma vez, na categoria do primeiro Princípio. Categoria vazia mostra "Nada registrado".
+5. Evolução: ACS, HS%, mortes isoladas e mortes trocadas, em duas colunas.
+6. Linha do tempo dos Focos.
+7. Rodapé da Riot.
 
 ## Textos
 
