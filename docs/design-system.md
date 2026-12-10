@@ -91,7 +91,7 @@ Números de métricas (KDA, ACS, HS%, RR) usam `tabular-nums`, para as colunas a
 
 ## Desenho no Penpot
 
-Projeto **Valorant Coach**, arquivo [**Painel**](https://design.penpot.app/?screen=workspace&team-id=9f31952d-2d54-8169-8006-087dd5a6f21a&file-id=b91b2e38-9f03-8106-8009-134a456bdac1&page-id=b91b2e38-9f03-8106-8009-134a456bdac2) (o link abre o editor e exige login no Penpot; para um cliente, gere o link pelo **Share** do modo de visualização): a página "Design System" tem tokens, componentes e padrões; a página "Screens" tem as telas (Início, Análises, Partida e Perfil, desenhadas antes do código, e Configurações, desenhada a partir dele). Se o Penpot e este documento divergirem, vale o documento (e, para tokens e componentes já implementados, o código).
+Projeto **Valorant Coach**, arquivo [**Painel**](https://design.penpot.app/?screen=workspace&team-id=9f31952d-2d54-8169-8006-087dd5a6f21a&file-id=b91b2e38-9f03-8106-8009-134a456bdac1&page-id=b91b2e38-9f03-8106-8009-134a456bdac2) (o link abre o editor e exige login no Penpot; para um cliente, gere o link pelo **Share** do modo de visualização): a página "Design System" tem tokens, componentes e padrões; a página "Screens" tem as telas (Início, Análises, Partida, Perfil e Base de Conhecimento, desenhadas antes do código, e Login, Cadastro e Configurações, desenhadas a partir dele). Se o Penpot e este documento divergirem, vale o documento (e, para tokens e componentes já implementados, o código).
 
 ## Ícones
 
@@ -216,6 +216,14 @@ Conteúdo com 960 px de largura, com `gap-6` entre os blocos, nesta ordem:
 5. Evolução: ACS, HS%, mortes isoladas e mortes trocadas, em duas colunas.
 6. Linha do tempo dos Focos.
 7. Rodapé da Riot.
+
+### Página Base de Conhecimento
+
+Só leitura. Conteúdo com 960 px de largura, com `gap-6` entre os blocos: título com a contagem de Princípios, checklists e Aulas à direita, e três abas (o mesmo padrão dos Relatórios).
+
+- **Princípios:** atalhos por categoria e uma tabela agrupada pelas 7 categorias (id, nome com a regra em uma linha, número de Aulas ou "Sem Aula"). A linha abre no lugar, com acento `brand`, e mostra a regra, "Na gravação" e as Aulas de origem com o minuto.
+- **Agentes:** à esquerda, os agentes com checklist agrupados por papel; à direita, o checklist do agente escolhido, com Princípios e Aula de cada item. Aula lida por modelo mais fraco leva `warn` com ícone ("pouco confiável").
+- **Aulas:** como acrescentar (`/adicionar-aula`) e uma tabela com título (link para o vídeo), canal e agentes, Princípios que saíram dela e a data em que foi lida.
 
 ## Textos
 
