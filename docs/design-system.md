@@ -66,12 +66,12 @@ Escala:
 |---|---|
 | Título da página (`h1`) | `text-3xl` |
 | Título de card (`CardTitle`) | `text-lg` |
-| Título da tela de login e cadastro | `text-2xl` |
+| Título da tela de login e cadastro | `text-2xl leading-[29px]` |
 | Texto corrido | `text-base` |
 | Descrição, texto secundário | `text-sm text-muted` |
-| Rótulo de campo (`Label`) | `text-xs font-semibold uppercase tracking-wider text-muted` |
-| Ajuda abaixo do campo | `text-xs text-muted` |
-| Aviso da Riot no rodapé | `text-[11px]` |
+| Rótulo de campo (`Label`) | `text-xs leading-[17px] font-semibold uppercase tracking-wider text-muted` |
+| Ajuda abaixo do campo | `text-xs leading-[17px] text-muted` |
+| Aviso da Riot no rodapé | `text-[11px] leading-[15px]`, até 640 px de largura, `px-10 py-4` |
 
 Números de métricas (KDA, ACS, HS%, RR) usam `tabular-nums`, para as colunas alinharem. Timestamps de vídeo sempre em `MM:SS` (ou `H:MM:SS`), como nos Relatórios.
 
