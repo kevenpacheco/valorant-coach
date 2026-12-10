@@ -89,6 +89,10 @@ Números de métricas (KDA, ACS, HS%, RR) usam `tabular-nums`, para as colunas a
   - Conteúdo com o rodapé da Riot no fim.
   - Larguras máximas: `max-w-sm` nas telas de login e cadastro, `max-w-5xl` nas páginas de configuração. Grade de duas colunas a partir de `lg`.
 
+## Desenho no Penpot
+
+Projeto **Valorant Coach**, arquivo [**Painel**](https://design.penpot.app/?screen=workspace&team-id=9f31952d-2d54-8169-8006-087dd5a6f21a&file-id=b91b2e38-9f03-8106-8009-134a456bdac1&page-id=b91b2e38-9f03-8106-8009-134a456bdac2) (o link abre o editor e exige login no Penpot; para um cliente, gere o link pelo **Share** do modo de visualização): a página "Design System" tem tokens, componentes e padrões; a página "Partida" tem a tela de detalhe, desenhada antes do código. Se o Penpot e este documento divergirem, vale o documento (e, para tokens e componentes já implementados, o código).
+
 ## Ícones
 
 [Lucide](https://lucide.dev) (`lucide-react`), traço padrão.
@@ -168,6 +172,29 @@ Aparece logo acima do botão que causou a mensagem.
 | **Carregando** | "Carregando…" em `text-muted`. |
 | **Lista vazia** | Uma frase dizendo o que falta e a ação que resolve (ex.: "Nenhuma Partida analisada. Nova análise"). |
 | **Erro da API** | `Alert` com o texto traduzido do código (`errors.<code>`). Nunca mostre stack ou JSON cru. |
+| **Origem** de um Achado | Etiquetas no cabeçalho do card. Se qualquer parte da afirmação vem do vídeo, o card leva "Gemini", mesmo que o resto venha da Riot. |
+| **Card de Achado** | Cabeçalho (timestamp com ícone `Play` na cor do acento, Princípios, origem), título, o que aconteceu e, por fim, "Como corrigir" (Erro) ou "Por que repetir" (Acerto). Duas colunas com `gap-6`. |
+| **Métrica** | Card com `chamfer`, sem acento: rótulo no estilo de `Label` e valor em `font-display text-3xl tabular-nums`. Em linha, no topo da Partida. |
+| **Relatórios em abas** | Uma aba por Relatório (Claude e Gemini), o principal primeiro. Ativa: `bg-raised text-bone`; inativa: `text-muted`. Título em `font-display` caixa alta. |
+| **Vídeo da Partida** | Player na largura do conteúdo, fundo preto, acima dos Achados. O timestamp leva o player àquele momento. |
+| **Mira** | Uma frase de resumo, dizendo de onde vêm os números, e a tabela Tempo · Movimento · Altura da mira. |
+| **Rounds** | Faixa com um quadrado por Round: número e `V`/`D`, em `ok` ou `brand` sobre o fundo a 10% (letra e cor, nunca só cor). Abaixo, a legenda dos lados e a tabela Round · Tempo · Sua morte, com os Rounds perdidos em que você morreu. |
+| **Tabela** | Cabeçalho no estilo de `Label`, linhas em `text-sm` alternando `bg-surface` e o fundo da página. Sem bordas. |
+
+### Página Partida
+
+Conteúdo com 960 px de largura máxima, centralizado, com `gap-6` entre os blocos, nesta ordem:
+
+1. Título (mapa · agente · resultado e placar), data, modo e Rank, com o status da Análise à direita.
+2. Métricas: KDA, ACS, ADR, HS% e mortes isoladas.
+3. **Foco** com o **Treino**.
+4. Abas dos Relatórios.
+5. Vídeo.
+6. Erros que mais custaram.
+7. Acertos.
+8. Mira.
+9. Rounds.
+10. Rodapé da Riot.
 
 ## Textos
 
