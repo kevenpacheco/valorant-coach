@@ -1,3 +1,10 @@
+## [0.5.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.4.0...v0.5.0) (2026-12-10)
+
+
+### Features
+
+* **dashboard:** mostra as configurações em uma coluna só ([61f83e8](https://github.com/kevenpacheco/valorant-coach/commit/61f83e82727086660ee4426786d0221c4291ee42))
+
 ## [0.4.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.3.0...v0.4.0) (2026-12-09)
 
 
