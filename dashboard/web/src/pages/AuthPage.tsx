@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Footer } from '@/components/Footer';
 import { Logo } from '@/components/Logo';
 import { t } from '@/i18n';
@@ -16,10 +17,16 @@ export function AuthPage({ kind }: { kind: 'login' | 'signup' }) {
   const mutation = useCredentialsMutation(kind);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmation, setConfirmation] = useState('');
+  const [mismatch, setMismatch] = useState(false);
   const isSignup = kind === 'signup';
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    if (isSignup && password !== confirmation) {
+      setMismatch(true);
+      return;
+    }
     mutation.mutate({ email, password });
   };
 
@@ -38,18 +45,36 @@ export function AuthPage({ kind }: { kind: 'login' | 'signup' }) {
               </div>
               <div>
                 <Label htmlFor="password">{t('auth.password')}</Label>
-                <Input
+                <PasswordInput
                   id="password"
-                  type="password"
                   autoComplete={isSignup ? 'new-password' : 'current-password'}
                   required
                   minLength={isSignup ? MIN_PASSWORD_LENGTH : undefined}
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setMismatch(false);
+                  }}
                 />
                 {isSignup && <p className="mt-1 text-xs text-muted">{t('auth.passwordHint', { min: MIN_PASSWORD_LENGTH })}</p>}
               </div>
-              {mutation.error && <Alert>{errorText(mutation.error)}</Alert>}
+              {isSignup && (
+                <div>
+                  <Label htmlFor="confirm-password">{t('auth.confirmPassword')}</Label>
+                  <PasswordInput
+                    id="confirm-password"
+                    autoComplete="new-password"
+                    required
+                    value={confirmation}
+                    onChange={(e) => {
+                      setConfirmation(e.target.value);
+                      setMismatch(false);
+                    }}
+                  />
+                </div>
+              )}
+              {mismatch && <Alert>{t('auth.passwordMismatch')}</Alert>}
+              {mutation.error && !mismatch && <Alert>{errorText(mutation.error)}</Alert>}
               <Button type="submit" disabled={mutation.isPending}>
                 {t(isSignup ? 'auth.signupSubmit' : 'auth.loginSubmit')}
               </Button>

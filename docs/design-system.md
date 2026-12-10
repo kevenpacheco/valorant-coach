@@ -127,7 +127,13 @@ Tamanhos: `md` (40 px de altura, padrão) e `sm` (32 px, em listas e tabelas). O
 <Input id="riot-name" required />
 ```
 
-Todo campo tem um `Label` ligado pelo `htmlFor`, e placeholder nunca substitui o rótulo. Chave de API e senha usam `type="password"` e `autoComplete="off"` (chave) ou `current-password`/`new-password` (senha).
+Todo campo tem um `Label` ligado pelo `htmlFor`, e placeholder nunca substitui o rótulo. Chave de API usa `type="password"` e `autoComplete="off"`.
+
+Senha usa `PasswordInput`, com `autoComplete` `current-password` ou `new-password`. Ele tem o olho à direita para mostrar e esconder o que foi digitado. No cadastro, a senha é pedida duas vezes; se forem diferentes, o `Alert` "As senhas não são iguais." aparece e nada é enviado.
+
+```tsx
+<PasswordInput id="password" autoComplete="new-password" required />
+```
 
 ### Card
 
