@@ -34,6 +34,15 @@ Vocabulário do domínio: `GLOSSARY.md`. Por que o Gemini assiste e você analis
 - [x] Primeira partida real com `/analisar-partida` (feito em 2026-11-27: Corrode 13/11, Omen, 13-7; timestamps 04:16, 05:57 e 24:42 conferidos pelo Keven no vídeo, sincronia validada). Obs.: o nome do arquivo de vídeo pode não ter a data da partida; `npm run encontrar` só lista as 10 últimas partidas (modos como Deathmatch ocupam as vagas), então para partidas antigas filtre por `mode=competitive` na HenrikDev.
 - [ ] Painel web (`docs/dashboard.md`). Etapa 1 feita em 2026-12-09: Postgres no Docker, cadastro do dono, login e Configurações (Conta Riot, chaves criptografadas, modelos do Gemini, Diagnóstico). Próxima: etapa 2, Nova análise de ponta a ponta + página Partida.
 
+## Interface: Penpot antes do código
+Toda alteração que envolva a interface (tela nova, layout, componente, cor, tipografia, espaçamento, texto exibido) é feita **primeiro no Penpot**. Só vai para o código **depois de o Keven aprovar no Penpot**.
+
+1. Desenhe a alteração no Penpot, seguindo o `docs/design-system.md`.
+2. Mostre ao Keven e peça a aprovação.
+3. Só depois de um "aprovado" explícito, escreva o código. Se vierem ajustes, faça-os no Penpot e peça a aprovação de novo.
+
+A aprovação vale só para o que foi mostrado: se a implementação precisar mudar o desenho, volte ao Penpot antes. Se o Penpot não estiver acessível, avise o Keven e não altere a interface no código.
+
 ## Commits e versões (Conventional Commits)
 Todo commit segue o [Conventional Commits 1.0.0](https://www.conventionalcommits.org/pt-br/v1.0.0/), porque a mensagem decide a versão.
 
