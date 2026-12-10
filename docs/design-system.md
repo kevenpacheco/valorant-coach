@@ -87,11 +87,11 @@ Números de métricas (KDA, ACS, HS%, RR) usam `tabular-nums`, para as colunas a
 - **Estrutura:**
   - Barra lateral fixa (`sticky top-0 h-screen w-60`) com logo, menu e o e-mail com o botão Sair no pé.
   - Conteúdo com o rodapé da Riot no fim.
-  - Larguras máximas: `max-w-sm` nas telas de login e cadastro, `max-w-5xl` nas páginas de configuração. Grade de duas colunas a partir de `lg`.
+  - Larguras máximas: `max-w-sm` nas telas de login e cadastro. Configurações tem **uma coluna só**, com 960 px de largura máxima, centralizada.
 
 ## Desenho no Penpot
 
-Projeto **Valorant Coach**, arquivo [**Painel**](https://design.penpot.app/?screen=workspace&team-id=9f31952d-2d54-8169-8006-087dd5a6f21a&file-id=b91b2e38-9f03-8106-8009-134a456bdac1&page-id=b91b2e38-9f03-8106-8009-134a456bdac2) (o link abre o editor e exige login no Penpot; para um cliente, gere o link pelo **Share** do modo de visualização): a página "Design System" tem tokens, componentes e padrões; a página "Screens" tem as telas (Início, Análises, Partida e Perfil), desenhadas antes do código. Se o Penpot e este documento divergirem, vale o documento (e, para tokens e componentes já implementados, o código).
+Projeto **Valorant Coach**, arquivo [**Painel**](https://design.penpot.app/?screen=workspace&team-id=9f31952d-2d54-8169-8006-087dd5a6f21a&file-id=b91b2e38-9f03-8106-8009-134a456bdac1&page-id=b91b2e38-9f03-8106-8009-134a456bdac2) (o link abre o editor e exige login no Penpot; para um cliente, gere o link pelo **Share** do modo de visualização): a página "Design System" tem tokens, componentes e padrões; a página "Screens" tem as telas (Início, Análises, Partida e Perfil, desenhadas antes do código, e Configurações, desenhada a partir dele). Se o Penpot e este documento divergirem, vale o documento (e, para tokens e componentes já implementados, o código).
 
 ## Ícones
 

@@ -244,29 +244,25 @@ export function SettingsPage() {
   if (error) return <Alert>{errorText(error)}</Alert>;
 
   return (
-    <div className="max-w-5xl">
+    <div className="mx-auto max-w-[960px]">
       <h1 className="mb-8 text-3xl">{t('settings.title')}</h1>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="flex flex-col gap-6">
-          <RiotAccountCard account={data.riotAccount} />
-          <Card>
-            <CardTitle>{t('settings.keys.title')}</CardTitle>
-            <CardDescription>{t('settings.keys.description')}</CardDescription>
-            <div className="flex flex-col gap-4">
-              <ApiKeyField provider="gemini" status={data.apiKeys.gemini} />
-              <ApiKeyField provider="henrik" status={data.apiKeys.henrik} />
-            </div>
-          </Card>
-        </div>
-        <div className="flex flex-col gap-6">
-          <DiagnosticsCard />
-          <GeminiModelsCard models={data.geminiModels} />
-          <Card>
-            <CardTitle>{t('settings.recordings.title')}</CardTitle>
-            <CardDescription>{t('settings.recordings.description')}</CardDescription>
-            <code className="block break-all bg-ink px-3 py-2 text-sm">{data.recordingsFolder}</code>
-          </Card>
-        </div>
+      <div className="flex flex-col gap-6">
+        <RiotAccountCard account={data.riotAccount} />
+        <Card>
+          <CardTitle>{t('settings.keys.title')}</CardTitle>
+          <CardDescription>{t('settings.keys.description')}</CardDescription>
+          <div className="flex flex-col gap-4">
+            <ApiKeyField provider="gemini" status={data.apiKeys.gemini} />
+            <ApiKeyField provider="henrik" status={data.apiKeys.henrik} />
+          </div>
+        </Card>
+        <DiagnosticsCard />
+        <GeminiModelsCard models={data.geminiModels} />
+        <Card>
+          <CardTitle>{t('settings.recordings.title')}</CardTitle>
+          <CardDescription>{t('settings.recordings.description')}</CardDescription>
+          <code className="block break-all bg-ink px-3 py-2 text-sm">{data.recordingsFolder}</code>
+        </Card>
       </div>
     </div>
   );
