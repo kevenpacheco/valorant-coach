@@ -5,3 +5,4 @@ partidas/
 *.mkv
 *.mov
 dashboard/web/dist/
+.playwright-mcp/
