@@ -1,3 +1,10 @@
+## [0.6.1](https://github.com/kevenpacheco/valorant-coach/compare/v0.6.0...v0.6.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **dashboard:** iguala login e cadastro ao desenho do Penpot ([185cf20](https://github.com/kevenpacheco/valorant-coach/commit/185cf20fc63493e316b3550e908d6b6b32591b16))
+
 ## [0.6.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.5.0...v0.6.0) (2026-12-10)
 
 
