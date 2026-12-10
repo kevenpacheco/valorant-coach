@@ -1,3 +1,10 @@
+## [0.6.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.5.0...v0.6.0) (2026-12-10)
+
+
+### Features
+
+* **dashboard:** confirma a senha no cadastro e permite mostrá-la ([e31f0c5](https://github.com/kevenpacheco/valorant-coach/commit/e31f0c508a627d0279fefb1781664a3b17ccc37d))
+
 ## [0.5.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.4.0...v0.5.0) (2026-12-10)
 
 
