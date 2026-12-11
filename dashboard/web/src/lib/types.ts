@@ -27,6 +27,51 @@ export interface Settings {
   recordingsFolder: string;
 }
 
+// Início. Ainda não há rota na API: estes são os formatos que ela vai devolver (mocks/home.ts).
+
+export type AnalysisStep = 'match_data' | 'video_log' | 'aim_review' | 'report';
+
+export interface MatchSummary {
+  id: string;
+  startedAt: string;
+  map: string;
+  agent: string;
+  mode: string;
+  rankName: string;
+  roundsWon: number;
+  roundsLost: number;
+  kills: number;
+  deaths: number;
+  assists: number;
+  acs: number;
+  hsPercent: number;
+  isolatedDeaths: number;
+}
+
+export interface Focus {
+  title: string;
+  detail: string;
+  drill: string;
+}
+
+export interface TopMistake {
+  title: string;
+  principles: string[];
+  appearances: number;
+  outOf: number;
+  lastDetail: string;
+  fix: string;
+}
+
+export interface HomeOverview {
+  riotAccount: { name: string; tag: string; rank: { tier: number; name: string; rr: number } | null } | null;
+  runningAnalysis: { map: string; agent: string; step: AnalysisStep } | null;
+  focus: Focus | null;
+  topMistake: TopMistake | null;
+  /** Analysed Matches, newest first (up to 5). */
+  recentMatches: MatchSummary[];
+}
+
 export type CheckId = 'database' | 'henrik' | 'gemini' | 'recordings_folder' | 'game_data';
 
 export interface Check {

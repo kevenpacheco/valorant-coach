@@ -82,6 +82,8 @@ Regras completas (tokens, componentes, padrões e acessibilidade): `docs/design-
 5. Base de Conhecimento.
 6. Adaptar o `/analisar-partida` e o `perfil.md` ao banco, e aposentar o `historico.json`.
 
+**Mudança de ordem (2026-12-11):** as telas logadas vêm primeiro, com dados fictícios (`dashboard/web/src/mocks/`), e a integração com a API vem depois. Pronto: barra lateral e Início (com `?mock=empty` para o estado vazio).
+
 ## Fase 2 (fora do escopo agora)
 
 Hospedagem, cadastro por convite, upload de vídeo (~1,1 GB por partida de 35 min a 4000 kbps), decisão sobre cobrança e registro na Riot, e o Claude pela API como alternativa ao Gemini.

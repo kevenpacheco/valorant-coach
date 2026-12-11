@@ -9,6 +9,7 @@ import { ApiError } from './lib/api.ts';
 import { authKey, useAuthState } from './lib/auth.ts';
 import { AuthPage } from './pages/AuthPage.tsx';
 import { ComingSoon } from './pages/ComingSoon.tsx';
+import { HomePage } from './pages/home/HomePage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
 import './index.css';
 
@@ -48,7 +49,7 @@ const router = createBrowserRouter([
   {
     element: <Gate area="app"><Layout /></Gate>,
     children: [
-      { index: true, element: <ComingSoon title="nav.home" step={3} /> },
+      { index: true, element: <HomePage /> },
       { path: 'analyses', element: <ComingSoon title="nav.analyses" step={2} /> },
       { path: 'profile', element: <ComingSoon title="nav.profile" step={4} /> },
       { path: 'knowledge', element: <ComingSoon title="nav.knowledge" step={5} /> },

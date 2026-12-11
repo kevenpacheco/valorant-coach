@@ -25,3 +25,21 @@ export function useRankArt(tier: number | null | undefined) {
   const found = tier == null ? undefined : data?.find((t) => t.tier === tier);
   return { icon: found?.smallIcon ?? null, name: found?.tierName ?? null };
 }
+
+interface Agent {
+  displayName: string;
+  displayIcon: string | null;
+}
+
+async function fetchAgents(): Promise<Agent[]> {
+  const response = await fetch(`${VALORANT_API}/agents?isPlayableCharacter=true`);
+  if (!response.ok) throw new Error(`valorant-api.com ${response.status}`);
+  const { data } = (await response.json()) as { data: Agent[] };
+  return data;
+}
+
+/** Retrato de um agente pelo nome (ex.: "Omen"). */
+export function useAgentIcon(name: string) {
+  const { data } = useQuery({ queryKey: ['valorant-api', 'agents'], queryFn: fetchAgents, staleTime: Infinity });
+  return data?.find((agent) => agent.displayName === name)?.displayIcon ?? null;
+}

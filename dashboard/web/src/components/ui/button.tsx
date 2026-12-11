@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
-const buttonVariants = cva(
+export const buttonVariants = cva(
   'chamfer-sm focus-visible:outline-offset-[-4px] inline-flex items-center justify-center gap-2 font-display text-sm font-medium uppercase tracking-wider transition-colors disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {

@@ -38,6 +38,71 @@ export const ptBR = {
     title: 'Em construção',
     body: 'Esta página chega na etapa {step} do roteiro (docs/dashboard.md).',
   },
+  focus: {
+    title: 'Foco',
+    drill: 'Treino',
+  },
+  home: {
+    title: 'Início',
+    subtitle: 'Seu Foco e como você está indo nas últimas Partidas.',
+    newAnalysis: 'Nova análise',
+    analysis: {
+      running: 'Rodando',
+      label: '{map} · etapa {number} de {total}: {step}',
+      follow: 'Ver andamento',
+      steps: {
+        match_data: 'Dados da Partida',
+        video_log: 'Log do Vídeo',
+        aim_review: 'Mira',
+        report: 'Relatório',
+      },
+    },
+    topMistake: {
+      title: 'Erro mais recorrente',
+      appearances: 'Apareceu em {count} das últimas {total} Partidas. Na última: {detail}',
+      fix: 'Como corrigir',
+    },
+    lastMatch: {
+      title: 'Última Partida',
+      heading: '{map} · {result} {score}',
+      report: 'Ver Relatório',
+    },
+    recent: {
+      title: 'Últimas {count} Partidas',
+      results: 'Resultado',
+      record: '{wins} V · {losses} D',
+      kda: 'KDA médio',
+      acs: 'ACS médio',
+      hs: 'HS% médio',
+      last: 'última: {value}',
+    },
+    table: {
+      date: 'Data',
+      map: 'Mapa',
+      agent: 'Agente',
+      result: 'Resultado',
+    },
+    metrics: {
+      kda: 'KDA',
+      acs: 'ACS',
+      hs: 'HS%',
+      isolatedDeaths: 'Mortes isoladas',
+    },
+    result: {
+      win: 'Vitória',
+      loss: 'Derrota',
+      draw: 'Empate',
+    },
+    resultLetter: {
+      win: 'V',
+      loss: 'D',
+      draw: 'E',
+    },
+    empty: {
+      title: 'Nenhuma Partida analisada',
+      body: 'Analise a primeira para ver aqui o seu Foco, o Erro mais recorrente e as suas médias.',
+    },
+  },
   settings: {
     title: 'Configurações',
     riot: {
