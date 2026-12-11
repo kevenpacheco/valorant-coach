@@ -82,7 +82,7 @@ Regras completas (tokens, componentes, padrões e acessibilidade): `docs/design-
 5. Base de Conhecimento.
 6. Adaptar o `/analisar-partida` e o `perfil.md` ao banco, e aposentar o `historico.json`.
 
-**Mudança de ordem (2026-12-11):** as telas logadas vêm primeiro, com dados fictícios (`dashboard/web/src/mocks/`), e a integração com a API vem depois. Pronto: barra lateral e Início (com `?mock=empty` para o estado vazio).
+**Mudança de ordem (2026-12-11):** as telas logadas vêm primeiro, com dados fictícios (`dashboard/web/src/mocks/`), e a integração com a API vem depois. Pronto: barra lateral, Início e Análises (os dois com `?mock=empty` para o estado vazio). "Nova análise" e a página Partida ainda são "Em construção".
 
 ## Fase 2 (fora do escopo agora)
 

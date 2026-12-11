@@ -190,6 +190,15 @@ Aparece logo acima do botão que causou a mensagem.
 | **Gráfico de Evolução** | Um card por métrica (sem acento), um eixo só: rótulo, valor da última Partida e média. Linha `bone` de 2 px, marcas de 8 px ou mais, grade `line`, datas no eixo. Nada de `brand` ou `ok` na linha. Dica ao passar o mouse: data, mapa e valor. |
 | **Linha do tempo dos Focos** | Do mais novo para o mais antigo: marcador quadrado (`brand` no atual, `field-line` nos outros), data e mapa em que foi definido, o Foco e quantas Partidas durou. |
 
+### Página Análises
+
+Conteúdo com 960 px de largura, com `gap-6` entre os blocos:
+
+1. Título e o botão "Nova análise".
+2. A última Partida com a Análise pronta: arte do mapa (140 px de altura), agente, data, status, números e "Ver Relatório".
+3. Tabela de Partidas, da mais nova para a mais antiga, com o status de cada Análise (`AnalysisStatus`). A linha inteira abre a Partida, e a interrompida tem o botão "Retomar".
+4. Rodapé da Riot.
+
 ### Página Partida
 
 Conteúdo com 960 px de largura máxima, centralizado, com `gap-6` entre os blocos, nesta ordem:

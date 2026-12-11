@@ -26,6 +26,24 @@ export function useRankArt(tier: number | null | undefined) {
   return { icon: found?.smallIcon ?? null, name: found?.tierName ?? null };
 }
 
+interface GameMap {
+  displayName: string;
+  splash: string | null;
+}
+
+async function fetchMaps(): Promise<GameMap[]> {
+  const response = await fetch(`${VALORANT_API}/maps`);
+  if (!response.ok) throw new Error(`valorant-api.com ${response.status}`);
+  const { data } = (await response.json()) as { data: GameMap[] };
+  return data;
+}
+
+/** Arte larga de um mapa pelo nome (ex.: "Corrode"). */
+export function useMapSplash(name: string) {
+  const { data } = useQuery({ queryKey: ['valorant-api', 'maps'], queryFn: fetchMaps, staleTime: Infinity });
+  return data?.find((map) => map.displayName === name)?.splash ?? null;
+}
+
 interface Agent {
   displayName: string;
   displayIcon: string | null;

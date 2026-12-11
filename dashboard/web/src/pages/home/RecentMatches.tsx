@@ -49,9 +49,9 @@ function Metrics({ matches }: { matches: MatchSummary[] }) {
             <li
               key={matches[i]!.id}
               className={cn('flex h-[18px] w-5 items-center justify-center text-xs font-semibold', RESULT_CHIP[result])}
-              aria-label={t(`home.result.${result}`)}
+              aria-label={t(`match.result.${result}`)}
             >
-              {t(`home.resultLetter.${result}`)}
+              {t(`match.resultLetter.${result}`)}
             </li>
           ))}
         </ul>
@@ -66,7 +66,7 @@ function Metrics({ matches }: { matches: MatchSummary[] }) {
       <Metric label={t('home.recent.hs')} value={`${average.hsPercent}%`}>
         <Trend value={trend(last.hsPercent, average.hsPercent, 'higher')} text={`${last.hsPercent}%`} />
       </Metric>
-      <Metric label={t('home.metrics.isolatedDeaths')} value={average.isolatedDeaths}>
+      <Metric label={t('match.metrics.isolatedDeaths')} value={average.isolatedDeaths}>
         <Trend value={trend(last.isolatedDeaths, average.isolatedDeaths, 'lower')} text={String(last.isolatedDeaths)} />
       </Metric>
     </div>
@@ -75,14 +75,14 @@ function Metrics({ matches }: { matches: MatchSummary[] }) {
 
 // Larguras em % da coluna de 960 px do desenho (130, 128, 80, 148, 118, 88 e 78 px).
 const COLUMNS: { label: MessageKey; width: string }[] = [
-  { label: 'home.table.date', width: 'w-[13.54%]' },
-  { label: 'home.table.map', width: 'w-[13.33%]' },
-  { label: 'home.table.agent', width: 'w-[8.33%]' },
-  { label: 'home.table.result', width: 'w-[15.42%]' },
-  { label: 'home.metrics.kda', width: 'w-[12.29%]' },
-  { label: 'home.metrics.acs', width: 'w-[9.17%]' },
-  { label: 'home.metrics.hs', width: 'w-[8.13%]' },
-  { label: 'home.metrics.isolatedDeaths', width: '' },
+  { label: 'match.columns.date', width: 'w-[13.54%]' },
+  { label: 'match.columns.map', width: 'w-[13.33%]' },
+  { label: 'match.columns.agent', width: 'w-[8.33%]' },
+  { label: 'match.columns.result', width: 'w-[15.42%]' },
+  { label: 'match.metrics.kda', width: 'w-[12.29%]' },
+  { label: 'match.metrics.acs', width: 'w-[9.17%]' },
+  { label: 'match.metrics.hs', width: 'w-[8.13%]' },
+  { label: 'match.metrics.isolatedDeaths', width: '' },
 ];
 
 function MatchesTable({ matches }: { matches: MatchSummary[] }) {
@@ -109,7 +109,7 @@ function MatchesTable({ matches }: { matches: MatchSummary[] }) {
                   <AgentPortrait agent={match.agent} />
                 </td>
                 <td className={RESULT_TONE[result]}>
-                  {t(`home.result.${result}`)} {match.roundsWon}-{match.roundsLost}
+                  {t(`match.result.${result}`)} {match.roundsWon}-{match.roundsLost}
                 </td>
                 <td className="tabular-nums">
                   {match.kills}/{match.deaths}/{match.assists}

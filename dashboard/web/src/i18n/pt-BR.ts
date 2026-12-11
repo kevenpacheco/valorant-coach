@@ -7,6 +7,7 @@ export const ptBR = {
     remove: 'Remover',
     loading: 'Carregando…',
     logout: 'Sair',
+    newAnalysis: 'Nova análise',
   },
   nav: {
     home: 'Início',
@@ -45,7 +46,6 @@ export const ptBR = {
   home: {
     title: 'Início',
     subtitle: 'Seu Foco e como você está indo nas últimas Partidas.',
-    newAnalysis: 'Nova análise',
     analysis: {
       running: 'Rodando',
       label: '{map} · etapa {number} de {total}: {step}',
@@ -65,7 +65,6 @@ export const ptBR = {
     lastMatch: {
       title: 'Última Partida',
       heading: '{map} · {result} {score}',
-      report: 'Ver Relatório',
     },
     recent: {
       title: 'Últimas {count} Partidas',
@@ -76,11 +75,22 @@ export const ptBR = {
       hs: 'HS% médio',
       last: 'última: {value}',
     },
-    table: {
+    empty: {
+      title: 'Nenhuma Partida analisada',
+      body: 'Analise a primeira para ver aqui o seu Foco, o Erro mais recorrente e as suas médias.',
+    },
+  },
+  match: {
+    title: 'Partida',
+    report: 'Ver Relatório',
+    columns: {
       date: 'Data',
       map: 'Mapa',
       agent: 'Agente',
       result: 'Resultado',
+      score: 'Placar',
+      status: 'Status',
+      actions: 'Ações',
     },
     metrics: {
       kda: 'KDA',
@@ -98,9 +108,24 @@ export const ptBR = {
       loss: 'D',
       draw: 'E',
     },
+  },
+  analysisStatus: {
+    queued: 'Na fila',
+    running: 'Rodando',
+    interrupted: 'Interrompida',
+    failed: 'Falhou',
+    ready: 'Pronta',
+  },
+  analyses: {
+    title: 'Análises',
+    subtitle: 'Todas as suas Partidas e o andamento de cada Análise.',
+    latest: 'Última Partida analisada',
+    list: 'Partidas',
+    open: 'Abrir a Partida de {map}, {date}',
+    resume: 'Retomar',
     empty: {
       title: 'Nenhuma Partida analisada',
-      body: 'Analise a primeira para ver aqui o seu Foco, o Erro mais recorrente e as suas médias.',
+      body: 'Analise a primeira para ver aqui as suas Partidas e os Relatórios.',
     },
   },
   settings: {

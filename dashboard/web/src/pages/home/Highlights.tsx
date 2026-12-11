@@ -38,7 +38,7 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 export function LastMatchCard({ match }: { match: MatchSummary }) {
   const title = t('home.lastMatch.heading', {
     map: match.map,
-    result: t(`home.result.${matchResult(match)}`),
+    result: t(`match.result.${matchResult(match)}`),
     score: `${match.roundsWon}-${match.roundsLost}`,
   });
 
@@ -55,13 +55,13 @@ export function LastMatchCard({ match }: { match: MatchSummary }) {
         </p>
       </div>
       <dl className="flex gap-8">
-        <Stat label={t('home.metrics.kda')} value={`${match.kills}/${match.deaths}/${match.assists}`} />
-        <Stat label={t('home.metrics.acs')} value={match.acs} />
-        <Stat label={t('home.metrics.hs')} value={`${match.hsPercent}%`} />
-        <Stat label={t('home.metrics.isolatedDeaths')} value={match.isolatedDeaths} />
+        <Stat label={t('match.metrics.kda')} value={`${match.kills}/${match.deaths}/${match.assists}`} />
+        <Stat label={t('match.metrics.acs')} value={match.acs} />
+        <Stat label={t('match.metrics.hs')} value={`${match.hsPercent}%`} />
+        <Stat label={t('match.metrics.isolatedDeaths')} value={match.isolatedDeaths} />
       </dl>
-      <Link to="/analyses" className={buttonVariants({ variant: 'secondary' })}>
-        {t('home.lastMatch.report')}
+      <Link to={`/analyses/${match.id}`} className={buttonVariants({ variant: 'secondary' })}>
+        {t('match.report')}
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
     </section>

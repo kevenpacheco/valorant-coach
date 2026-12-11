@@ -27,7 +27,7 @@ export interface Settings {
   recordingsFolder: string;
 }
 
-// Início. Ainda não há rota na API: estes são os formatos que ela vai devolver (mocks/home.ts).
+// Início e Análises. Ainda não há rota na API: estes são os formatos que ela vai devolver (mocks/).
 
 export type AnalysisStep = 'match_data' | 'video_log' | 'aim_review' | 'report';
 
@@ -46,6 +46,13 @@ export interface MatchSummary {
   acs: number;
   hsPercent: number;
   isolatedDeaths: number;
+}
+
+export type AnalysisStatus = 'queued' | 'running' | 'interrupted' | 'failed' | 'ready';
+
+/** Uma Partida na lista de Análises, com o status da Análise dela. */
+export interface MatchListItem extends MatchSummary {
+  status: AnalysisStatus;
 }
 
 export interface Focus {

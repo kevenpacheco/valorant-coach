@@ -1,8 +1,8 @@
 // Dados fictícios do Início, até a API ter a rota. Só a Partida de 13/11 (Corrode) é real.
 import type { HomeOverview, MatchSummary } from '@/lib/types';
 
-const match = (data: Omit<MatchSummary, 'id' | 'mode' | 'rankName'>): MatchSummary => ({
-  id: data.startedAt,
+export const match = (data: Omit<MatchSummary, 'id' | 'mode' | 'rankName'>): MatchSummary => ({
+  id: `${data.startedAt.slice(0, 10)}-${data.map.toLowerCase()}`,
   mode: 'Competitivo',
   rankName: 'Platina 1',
   ...data,

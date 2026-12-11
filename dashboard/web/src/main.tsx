@@ -7,6 +7,7 @@ import { t } from './i18n/index.ts';
 import { APP_NAME } from './lib/app.ts';
 import { ApiError } from './lib/api.ts';
 import { authKey, useAuthState } from './lib/auth.ts';
+import { AnalysesPage } from './pages/analyses/AnalysesPage.tsx';
 import { AuthPage } from './pages/AuthPage.tsx';
 import { ComingSoon } from './pages/ComingSoon.tsx';
 import { HomePage } from './pages/home/HomePage.tsx';
@@ -50,7 +51,9 @@ const router = createBrowserRouter([
     element: <Gate area="app"><Layout /></Gate>,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'analyses', element: <ComingSoon title="nav.analyses" step={2} /> },
+      { path: 'analyses', element: <AnalysesPage /> },
+      { path: 'analyses/new', element: <ComingSoon title="common.newAnalysis" step={2} /> },
+      { path: 'analyses/:matchId', element: <ComingSoon title="match.title" step={2} /> },
       { path: 'profile', element: <ComingSoon title="nav.profile" step={4} /> },
       { path: 'knowledge', element: <ComingSoon title="nav.knowledge" step={5} /> },
       { path: 'settings', element: <SettingsPage /> },

@@ -33,8 +33,8 @@ export function HomeHeader({ account, showAction }: { account: HomeOverview['rio
       <div className="flex items-center gap-6">
         {account && <RiotAccountSummary account={account} />}
         {showAction && (
-          <Link to="/analyses" className={buttonVariants()}>
-            {t('home.newAnalysis')}
+          <Link to="/analyses/new" className={buttonVariants()}>
+            {t('common.newAnalysis')}
           </Link>
         )}
       </div>

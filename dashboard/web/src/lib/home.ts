@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { mockEmptyHome, mockHome } from '../mocks/home.ts';
+import { isMockEmpty } from './mock.ts';
 import type { HomeOverview, MatchSummary } from './types.ts';
 
 /** Dados fictícios por enquanto: na integração, troque só o queryFn pela chamada à API. */
 export function useHomeOverview() {
-  const empty = new URLSearchParams(window.location.search).get('mock') === 'empty';
+  const empty = isMockEmpty();
   return useQuery({
     queryKey: ['home', { empty }],
     queryFn: async (): Promise<HomeOverview> => (empty ? mockEmptyHome : mockHome),
