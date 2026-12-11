@@ -20,47 +20,53 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col border-r border-line bg-surface">
-        <div className="flex px-5 py-6">
-          <Logo />
-        </div>
-        <nav className="flex flex-1 flex-col gap-1 px-3">
-          {NAV.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                cn(
-                  'flex items-center gap-3 border-l-2 px-3 py-2.5 font-display text-sm uppercase tracking-wider transition-colors',
-                  isActive ? 'border-brand bg-raised text-bone' : 'border-transparent text-muted hover:bg-raised hover:text-bone',
-                )
-              }
+      {/* O fundo vai até o fim da página; o conteúdo da barra fica preso na janela. */}
+      <aside className="w-60 shrink-0 bg-surface">
+        <div className="sticky top-0 flex h-screen flex-col">
+          <div className="flex px-5 py-6">
+            <Logo />
+          </div>
+          <nav className="flex flex-1 flex-col gap-1 px-3">
+            {NAV.map(({ to, label, icon: Icon }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                className={({ isActive }) =>
+                  cn(
+                    'flex items-center gap-3 border-l-2 px-3 py-2.5 font-display text-sm font-medium uppercase tracking-wider transition-colors',
+                    isActive ? 'border-brand bg-raised text-bone' : 'border-transparent text-muted hover:bg-raised hover:text-bone',
+                  )
+                }
+              >
+                <Icon className="h-6 w-6" aria-hidden />
+                {t(label)}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="flex flex-col items-start gap-2 p-4">
+            <p className="max-w-full truncate text-xs leading-[17px] text-muted" title={data?.user?.email}>
+              {data?.user?.email}
+            </p>
+            <button
+              type="button"
+              onClick={() => logout.mutate()}
+              className="flex items-center gap-2 text-sm text-muted hover:text-brand"
             >
-              <Icon className="h-4 w-4" aria-hidden />
-              {t(label)}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="border-t border-line p-4">
-          <p className="mb-2 truncate text-xs text-muted" title={data?.user?.email}>
-            {data?.user?.email}
-          </p>
-          <button
-            type="button"
-            onClick={() => logout.mutate()}
-            className="flex items-center gap-2 text-sm text-muted hover:text-brand"
-          >
-            <LogOut className="h-4 w-4" aria-hidden />
-            {t('common.logout')}
-          </button>
+              <LogOut className="h-6 w-6" aria-hidden />
+              {t('common.logout')}
+            </button>
+          </div>
         </div>
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <main className="flex-1 px-10 py-8">
-          <Outlet />
-        </main>
-        <Footer />
+      <div className="min-w-0 flex-1 px-10 py-8">
+        {/* Uma coluna de 960 px, com o rodapé logo depois do conteúdo. */}
+        <div className="mx-auto flex max-w-[960px] flex-col gap-6">
+          <main>
+            <Outlet />
+          </main>
+          <Footer />
+        </div>
       </div>
     </div>
   );

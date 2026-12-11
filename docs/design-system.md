@@ -85,9 +85,9 @@ Números de métricas (KDA, ACS, HS%, RR) usam `tabular-nums`, para as colunas a
   - Página: `px-10 py-8`. Card: `p-6`.
   - Entre cards: `gap-6`. Entre campos de um formulário: `gap-4`. Entre rótulo e campo: `mb-1.5` (já no `Label`).
 - **Estrutura:**
-  - Barra lateral fixa (`sticky top-0 h-screen w-60`) com logo, menu e o e-mail com o botão Sair no pé.
-  - Conteúdo com o rodapé da Riot no fim.
-  - Larguras máximas: `max-w-sm` nas telas de login e cadastro. Configurações tem **uma coluna só**, com 960 px de largura máxima, centralizada.
+  - Barra lateral (`w-60`, sem bordas) com o fundo até o fim da página. Logo, menu e o e-mail com o botão Sair ficam presos na janela (`sticky top-0 h-screen`).
+  - Telas logadas têm **uma coluna só**, com 960 px de largura máxima, centralizada, e o rodapé da Riot logo depois do conteúdo (já no `Layout`).
+  - Telas de login e cadastro: `max-w-sm`.
 
 ## Desenho no Penpot
 
@@ -96,7 +96,7 @@ Projeto **Valorant Coach**, arquivo [**Painel**](https://design.penpot.app/?scre
 ## Ícones
 
 [Lucide](https://lucide.dev) (`lucide-react`), traço padrão.
-- Tamanhos: `h-4 w-4` no menu e junto de texto, `h-5 w-5` em status.
+- Tamanhos: `h-6 w-6` na barra lateral, `h-4 w-4` junto de texto, `h-5 w-5` em status.
 - Ícone decorativo leva `aria-hidden`. Ícone sem texto ao lado precisa de `aria-label`.
 - Status usa ícone **e** cor, nunca só cor: `CheckCircle2` (ok), `CircleAlert` (aviso), `CircleX` (erro).
 
