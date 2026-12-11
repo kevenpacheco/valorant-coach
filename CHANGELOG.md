@@ -1,3 +1,11 @@
+## [0.8.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.7.0...v0.8.0) (2026-12-11)
+
+
+### Features
+
+* **dashboard:** cria a página Análises com dados fictícios ([d2c4d91](https://github.com/kevenpacheco/valorant-coach/commit/d2c4d918566a3df3b18ff52efe4dea15350c3f18))
+* **dashboard:** cria a página Partida com dados fictícios ([66f908e](https://github.com/kevenpacheco/valorant-coach/commit/66f908e805193523d5f9990f9a2d2c17e743cc90))
+
 ## [0.7.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.6.1...v0.7.0) (2026-12-11)
 
 
