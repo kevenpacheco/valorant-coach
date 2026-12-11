@@ -1,3 +1,15 @@
+## [0.7.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.6.1...v0.7.0) (2026-12-11)
+
+
+### Features
+
+* **dashboard:** cria a página Início com dados fictícios ([867870b](https://github.com/kevenpacheco/valorant-coach/commit/867870ba8dd41064c201025db6d29c19dc8981f7))
+
+
+### Bug Fixes
+
+* **dashboard:** iguala a barra lateral e o rodapé ao Penpot ([318481a](https://github.com/kevenpacheco/valorant-coach/commit/318481a171b96d5e005ea3d818ae842035c003b5))
+
 ## [0.6.1](https://github.com/kevenpacheco/valorant-coach/compare/v0.6.0...v0.6.1) (2026-12-10)
 
 
