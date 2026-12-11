@@ -61,6 +61,66 @@ export interface Focus {
   drill: string;
 }
 
+// Partida (detalhe). Ainda não há rota na API: estes são os formatos que ela vai devolver (mocks/match.ts).
+
+export type FindingSource = 'riot' | 'gemini';
+
+/** Um Achado (Erro ou Acerto). `advice` é o "Como corrigir" do Erro ou o "Por que repetir" do Acerto. */
+export interface Finding {
+  id: string;
+  /** Momento do vídeo, MM:SS. */
+  timestamp: string;
+  principles: string[];
+  sources: FindingSource[];
+  title: string;
+  what: string;
+  advice: string;
+}
+
+/** Um Relatório da Partida. Os Relatórios vêm com o principal primeiro. */
+export interface Report {
+  author: 'claude' | 'gemini';
+  focus: Focus | null;
+  mistakes: Finding[];
+  strengths: Finding[];
+}
+
+export type AimMovement = 'moving' | 'still';
+export type AimHeight = 'head' | 'chest' | 'off_target';
+
+export interface AimDuel {
+  timestamp: string;
+  movement: AimMovement;
+  height: AimHeight;
+}
+
+export type Side = 'attack' | 'defense';
+
+export interface RoundResult {
+  number: number;
+  won: boolean;
+}
+
+/** A sua morte num Round perdido. */
+export interface RoundDeath {
+  round: number;
+  timestamp: string;
+  description: string;
+}
+
+export interface MatchDetail extends MatchListItem {
+  adr: number;
+  /** Gravação local da Partida. Sem ela, o player mostra só o aviso. */
+  videoUrl: string | null;
+  /** Lado jogado nos Rounds 1 a 12. */
+  firstHalfSide: Side;
+  reports: Report[];
+  /** Resumo (texto do Relatório) e os duelos conferidos. */
+  aim: { summary: string; duels: AimDuel[] } | null;
+  rounds: RoundResult[];
+  roundDeaths: RoundDeath[];
+}
+
 export interface TopMistake {
   title: string;
   principles: string[];
