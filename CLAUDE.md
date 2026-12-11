@@ -43,6 +43,14 @@ Toda alteração que envolva a interface (tela nova, layout, componente, cor, ti
 
 A aprovação vale só para o que foi mostrado: se a implementação precisar mudar o desenho, volte ao Penpot antes. Se o Penpot não estiver acessível, avise o Keven e não altere a interface no código.
 
+## Interface: teste com o Playwright
+Sempre que criar ou modificar um componente visual no código, **teste no navegador com o Playwright** antes de dizer que está pronto. Checagem de tipos e testes unitários não bastam.
+
+1. Suba o front (`npm run dev -w @coach/web`) e abra as telas afetadas. Sem a API rodando, simule as rotas `/api/...` com `page.route`.
+2. Tire capturas em 1440 px (a largura do desenho) e olhe cada uma. Compare com o Penpot, medindo posição e tamanho dos elementos, não só no olho.
+3. Confira também os outros estados da tela (vazio, carregando, erro), uma largura menor (1024 px) e os erros no console.
+4. Corrija o que estiver diferente e teste de novo. No fim, diga o que foi testado e o que não deu para testar. Encerre o servidor que você subiu.
+
 ## Commits e versões (Conventional Commits)
 Todo commit segue o [Conventional Commits 1.0.0](https://www.conventionalcommits.org/pt-br/v1.0.0/), porque a mensagem decide a versão.
 
