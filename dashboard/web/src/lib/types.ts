@@ -139,6 +139,50 @@ export interface HomeOverview {
   recentMatches: MatchSummary[];
 }
 
+// Perfil. Ainda não há rota na API: estes são os formatos que ela vai devolver (mocks/profile.ts).
+
+/** As 7 categorias de Princípio. Um Erro ou Acerto conta na categoria do primeiro Princípio dele. */
+export type PrincipleCategory = 'aim' | 'movement' | 'positioning' | 'decision' | 'utility' | 'economy' | 'communication';
+
+/** Como o jogador está em relação a esse Erro ou Acerto (e não a frequência dele). */
+export type Trend = 'improving' | 'worsening' | 'same' | 'first';
+
+/** Um Erro ou Acerto recorrente do Perfil. `detail` é o que aconteceu na última vez. */
+export interface ProfileFinding {
+  id: string;
+  kind: 'mistake' | 'strength';
+  title: string;
+  detail: string;
+  principles: string[];
+  /** Em quantas Partidas da janela apareceu. */
+  appearances: number;
+  /** Data da última Partida em que apareceu. */
+  lastSeen: string;
+  trend: Trend;
+}
+
+export interface ProfileMatch extends MatchSummary {
+  tradedDeaths: number;
+}
+
+/** Um Foco que o jogador já teve. `matches` conta as Partidas analisadas sob ele, a em que foi definido inclusive. */
+export interface FocusHistoryEntry {
+  startedAt: string;
+  map: string;
+  title: string;
+  matches: number;
+}
+
+export interface Profile {
+  riotAccount: HomeOverview['riotAccount'];
+  focus: Focus | null;
+  /** Partidas analisadas da janela do Perfil, da mais nova para a mais antiga (até 5). */
+  matches: ProfileMatch[];
+  findings: ProfileFinding[];
+  /** Do mais novo para o mais antigo: o primeiro é o Foco atual. */
+  focusHistory: FocusHistoryEntry[];
+}
+
 export type CheckId = 'database' | 'henrik' | 'gemini' | 'recordings_folder' | 'game_data';
 
 export interface Check {

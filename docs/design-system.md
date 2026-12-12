@@ -190,6 +190,19 @@ Aparece logo acima do botão que causou a mensagem.
 | **Gráfico de Evolução** | Um card por métrica (sem acento), um eixo só: rótulo, valor da última Partida e média. Linha `bone` de 2 px, marcas de 8 px ou mais, grade `line`, datas no eixo. Nada de `brand` ou `ok` na linha. Dica ao passar o mouse: data, mapa e valor. |
 | **Linha do tempo dos Focos** | Do mais novo para o mais antigo: marcador quadrado (`brand` no atual, `field-line` nos outros), data e mapa em que foi definido, o Foco e quantas Partidas durou. |
 
+### Página Perfil
+
+Conteúdo com 960 px de largura, com `gap-6` entre os blocos (e `gap-4` entre o título de uma seção e o conteúdo):
+
+1. Título e a Conta Riot (ícone do Rank, Riot ID, Rank e RR).
+2. Um card por agente jogado (retrato, nome, "3 Partidas · 2 V · 1 D"), em 3 colunas.
+3. O Foco atual com o Treino.
+4. **Erros e Acertos**: tabela por categoria de Princípio (as 7, mesmo vazias: "Nada registrado"). Cada Erro ou Acerto conta na categoria do primeiro Princípio. Erros antes dos Acertos e, em cada tipo, o mais frequente primeiro. A zebra recomeça em cada categoria.
+5. **Evolução**: 4 gráficos (ACS, HS%, mortes isoladas e trocadas), 2 por linha com `gap-x-6 gap-y-4`.
+6. **Linha do tempo dos Focos** e o rodapé da Riot.
+
+Em telas estreitas a tabela mantém 800 px e rola na horizontal dentro do próprio bloco.
+
 ### Página Análises
 
 Conteúdo com 960 px de largura, com `gap-6` entre os blocos:

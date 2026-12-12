@@ -12,6 +12,7 @@ import { AuthPage } from './pages/AuthPage.tsx';
 import { ComingSoon } from './pages/ComingSoon.tsx';
 import { HomePage } from './pages/home/HomePage.tsx';
 import { MatchPage } from './pages/match/MatchPage.tsx';
+import { ProfilePage } from './pages/profile/ProfilePage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
 import './index.css';
 
@@ -55,7 +56,7 @@ const router = createBrowserRouter([
       { path: 'analyses', element: <AnalysesPage /> },
       { path: 'analyses/new', element: <ComingSoon title="common.newAnalysis" step={2} /> },
       { path: 'analyses/:matchId', element: <MatchPage /> },
-      { path: 'profile', element: <ComingSoon title="nav.profile" step={4} /> },
+      { path: 'profile', element: <ProfilePage /> },
       { path: 'knowledge', element: <ComingSoon title="nav.knowledge" step={5} /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: '*', element: <Navigate to="/" replace /> },
