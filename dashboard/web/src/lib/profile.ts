@@ -84,8 +84,10 @@ export function axisTicks(max: number, step: number): number[] {
 }
 
 /** "13/11": dia e mês de uma data ISO. */
+/** DD/MM. Uma data sem hora ("2026-12-09") vale no dia local; sem isso o fuso do Brasil a mostraria um dia antes. */
 export function shortDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T00:00:00`) : new Date(iso);
+  return date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 }
 
 /** A média arredondada para inteiro, como no Início. Espera pelo menos um valor. */

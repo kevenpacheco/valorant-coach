@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mockProfile } from '../mocks/profile.ts';
-import { agentRecords, axisTicks, categoryOf, groupByCategory, mean } from './profile.ts';
+import { agentRecords, axisTicks, categoryOf, groupByCategory, mean, shortDate } from './profile.ts';
 import type { ProfileFinding } from './types.ts';
 
 describe('profile', () => {
@@ -68,5 +68,9 @@ describe('profile', () => {
   it('averages like the Home page', () => {
     expect(mean([185, 190, 168, 176, 101])).toBe(164);
     expect(mean([18, 15, 21, 17, 19])).toBe(18);
+  });
+  it('shows a date without time on its own day, whatever the time zone', () => {
+    expect(shortDate('2026-12-09')).toBe('09/12');
+    expect(shortDate('2026-01-01')).toBe('01/01');
   });
 });
