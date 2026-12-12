@@ -2,7 +2,7 @@
 
 Como o painel (`web`) se parece e se comporta. Vale para toda tela nova. Por que o visual lembra o Valorant e o que dá ou não para usar da Riot: `docs/dashboard.md`, seção Visual.
 
-**Fonte da verdade:** os tokens vivem em `web/src/app/globals.css` (bloco `@theme`) e os componentes em `web/src/components/ui/`. Este documento explica o porquê e as regras de uso. Para mudar um token, mude primeiro o CSS e depois atualize aqui.
+**Fonte da verdade:** os tokens vivem em `web/src/app/(web)/globals.css` (bloco `@theme`) e os componentes em `web/src/components/ui/`. Este documento explica o porquê e as regras de uso. Para mudar um token, mude primeiro o CSS e depois atualize aqui.
 
 ## Princípios
 
