@@ -4,5 +4,7 @@ partidas/
 *.mp4
 *.mkv
 *.mov
-dashboard/web/dist/
+web/.next/
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
 .playwright-mcp/

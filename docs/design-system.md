@@ -1,8 +1,8 @@
 # Design system do painel
 
-Como o painel (`dashboard/web`) se parece e se comporta. Vale para toda tela nova. Por que o visual lembra o Valorant e o que dá ou não para usar da Riot: `docs/dashboard.md`, seção Visual.
+Como o painel (`web`) se parece e se comporta. Vale para toda tela nova. Por que o visual lembra o Valorant e o que dá ou não para usar da Riot: `docs/dashboard.md`, seção Visual.
 
-**Fonte da verdade:** os tokens vivem em `dashboard/web/src/index.css` (bloco `@theme`) e os componentes em `dashboard/web/src/components/ui/`. Este documento explica o porquê e as regras de uso. Para mudar um token, mude primeiro o CSS e depois atualize aqui.
+**Fonte da verdade:** os tokens vivem em `web/src/app/globals.css` (bloco `@theme`) e os componentes em `web/src/components/ui/`. Este documento explica o porquê e as regras de uso. Para mudar um token, mude primeiro o CSS e depois atualize aqui.
 
 ## Princípios
 
@@ -102,7 +102,7 @@ Projeto **Valorant Coach**, arquivo [**Painel**](https://design.penpot.app/?scre
 
 ## Componentes
 
-Todos em `dashboard/web/src/components/ui/`, no estilo do shadcn/ui (`cva` + `cn`). O `components.json` já está configurado, então `npx shadcn add <componente>` funciona; depois adapte o componente a estes tokens (sem `rounded`, com `chamfer`).
+Todos em `web/src/components/ui/`, no estilo do shadcn/ui (`cva` + `cn`). O `components.json` já está configurado, então `npx shadcn add <componente>` funciona; depois adapte o componente a estes tokens (sem `rounded`, com `chamfer`).
 
 ### Button
 
@@ -158,7 +158,7 @@ Aparece logo acima do botão que causou a mensagem.
 
 ### Logo, Footer e Layout
 
-- `Logo`: mira vermelha + nome do painel (`APP_NAME`, em `dashboard/web/src/lib/app.ts`).
+- `Logo`: mira vermelha + nome do painel (`APP_NAME`, em `web/src/lib/app.ts`).
 - `Footer`: aviso obrigatório da Riot. Toda página tem, inclusive login e cadastro.
 - `Layout`: barra lateral + conteúdo. Item novo do menu entra no array `NAV`.
 
@@ -258,14 +258,14 @@ Os dados são os de `conhecimento/`, lidos pelo `lib/knowledge-parse.ts` (com te
 
 ## Textos
 
-- Todo texto da interface fica em `dashboard/web/src/i18n/pt-BR.ts` e é lido com `t('chave')`. Nada de texto solto nos componentes. Códigos que vêm da API (`errors.*`, `settings.diagnostics.codes.*`) são traduzidos com `tDynamic`.
+- Todo texto da interface fica em `web/src/i18n/pt-BR.ts` e é lido com `t('chave')`. Nada de texto solto nos componentes. Códigos que vêm da API (`errors.*`, `settings.diagnostics.codes.*`) são traduzidos com `tDynamic`.
 - Termos do domínio com inicial maiúscula e exatamente como no `GLOSSARY.md`: **Partida**, **Round**, **Análise**, **Relatório**, **Achado**, **Erro**, **Acerto**, **Foco**, **Treino**, **Princípio**, **Rank**, **Conta Riot**. Respeite o `_Avoid_` (ex.: nunca "elo", nunca "análise" no lugar de Relatório).
 - Tom: direto, em português do Brasil, em frases curtas. Diga o que fazer ("Rode npm run jogo"), não só o que deu errado.
 - Datas com `toLocaleString('pt-BR')`.
 
 ## Arte do Valorant
 
-- **Só pelo `dashboard/web/src/assets/game.ts`.** Nenhum outro arquivo busca imagem do valorant-api.com. Assim dá para trocar ou remover toda a arte num ponto só, se o painel um dia for pago.
+- **Só pelo `web/src/assets/game.ts`.** Nenhum outro arquivo busca imagem do valorant-api.com. Assim dá para trocar ou remover toda a arte num ponto só, se o painel um dia for pago.
 - **Pode:** ícones e retratos de agentes, mapas, armas e Ranks.
 - **Não pode:** o logo do Valorant ou da Riot, as fontes Tungsten e DIN Next, e qualquer coisa que faça o painel parecer oficial.
 - O aviso da Riot no rodapé é obrigatório em toda página.
