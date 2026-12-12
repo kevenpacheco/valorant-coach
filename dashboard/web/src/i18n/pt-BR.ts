@@ -246,6 +246,43 @@ export const ptBR = {
       lastedMany: 'Durou {count} Partidas',
     },
   },
+  knowledge: {
+    title: 'Base de Conhecimento',
+    subtitle: 'As regras que o coach usa para julgar suas Partidas. Só leitura.',
+    counts: '{principles} Princípios · {checklists} checklists · {lessons} Aulas',
+    tabs: {
+      label: 'Seções da Base de Conhecimento',
+      principles: 'Princípios',
+      agents: 'Agentes',
+      lessons: 'Aulas',
+    },
+    principles: {
+      shortcuts: 'Ir para a categoria',
+      columns: { id: 'Id', principle: 'Princípio', lessons: 'Aulas' },
+      count: '{count} Princípios',
+      countOne: '1 Princípio',
+      lessonsOne: '1 Aula',
+      lessonsMany: '{count} Aulas',
+      noLesson: 'Sem Aula',
+      origin: 'Aulas de origem',
+    },
+    agents: {
+      list: 'Agentes com checklist',
+      title: '{agent} · {role}',
+      subtitle: 'O que o coach cobra do utilitário quando você joga de {agent}.',
+      unreliable: 'pouco confiável',
+      legend: 'pouco confiável: Aula lida por modelo mais fraco',
+      others: 'Os outros agentes ainda não têm Aula com dica concreta.',
+    },
+    lessons: {
+      howTo: 'Para acrescentar uma Aula, rode no terminal:',
+      command: '/adicionar-aula <link do YouTube>',
+      columns: { lesson: 'Aula', principles: 'Princípios que saíram dela', readOn: 'Lida em' },
+      unknownChannel: 'Canal desconhecido',
+      noPrinciples: 'Nenhum citado',
+      newTab: '(abre em nova aba)',
+    },
+  },
   settings: {
     title: 'Configurações',
     riot: {

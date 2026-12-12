@@ -82,7 +82,7 @@ Regras completas (tokens, componentes, padrões e acessibilidade): `docs/design-
 5. Base de Conhecimento.
 6. Adaptar o `/analisar-partida` e o `perfil.md` ao banco, e aposentar o `historico.json`.
 
-**Mudança de ordem (2026-12-11):** as telas logadas vêm primeiro, com dados fictícios (`dashboard/web/src/mocks/`), e a integração com a API vem depois. Pronto: barra lateral, Início, Análises (os dois com `?mock=empty` para o estado vazio) Partida (`/analyses/2026-11-13-corrode`, com o Relatório do Claude e o do Gemini em abas) e Perfil (agentes, Foco, Erros e Acertos por categoria, Evolução e linha do tempo dos Focos; `?mock=empty` para o estado vazio). "Nova análise" ainda é "Em construção".
+**Mudança de ordem (2026-12-11):** as telas logadas vêm primeiro, com dados fictícios (`dashboard/web/src/mocks/`), e a integração com a API vem depois. Pronto: barra lateral, Início, Análises (os dois com `?mock=empty` para o estado vazio), Partida (`/analyses/2026-11-13-corrode`, com o Relatório do Claude e o do Gemini em abas), Perfil (agentes, Foco, Erros e Acertos por categoria, Evolução e linha do tempo dos Focos; `?mock=empty` para o estado vazio) e Base de Conhecimento (Princípios, Agentes e Aulas, com **dados reais**: o front lê `conhecimento/principios.md` e `conhecimento/aulas/*.md` na hora do build, sem passar pela API; ver `lib/knowledge-parse.ts`). "Nova análise" ainda é "Em construção".
 
 ## Fase 2 (fora do escopo agora)
 

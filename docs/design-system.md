@@ -247,6 +247,15 @@ Só leitura. Conteúdo com 960 px de largura, com `gap-6` entre os blocos: títu
 - **Agentes:** à esquerda, os agentes com checklist agrupados por papel; à direita, o checklist do agente escolhido, com Princípios e Aula de cada item. Aula lida por modelo mais fraco leva `warn` com ícone ("pouco confiável").
 - **Aulas:** como acrescentar (`/adicionar-aula`) e uma tabela com título (link para o vídeo), canal e agentes, Princípios que saíram dela e a data em que foi lida.
 
+Os dados são os de `conhecimento/`, lidos pelo `lib/knowledge-parse.ts` (com testes). O desenho traz textos resumidos à mão; no código valem estas regras:
+
+- **Resumo da linha** = primeira frase da regra do Princípio (uma linha, com reticências). Aberta, a linha mostra a regra inteira.
+- **"N Aulas"** conta Aulas diferentes, não minutos: dois trechos da mesma Aula valem uma.
+- **Zebra:** a linha aberta fica fora da contagem, como no desenho.
+- **Checklist:** o título é o trecho em negrito do item; os Princípios são os ids entre parênteses; todas as fontes do item aparecem (o desenho mostra uma).
+- **Aula "pouco confiável"** é a lida por modelo `lite`. O canal aparece com um nome só (`frttt`, `Saadhak`) e "Canal desconhecido" quando o arquivo não tem.
+- **Princípios de uma Aula** vêm de cruzar o vídeo da Aula com as fontes de `principios.md` (aceita `watch?v=` e `youtu.be/`).
+
 ## Textos
 
 - Todo texto da interface fica em `dashboard/web/src/i18n/pt-BR.ts` e é lido com `t('chave')`. Nada de texto solto nos componentes. Códigos que vêm da API (`errors.*`, `settings.diagnostics.codes.*`) são traduzidos com `tDynamic`.

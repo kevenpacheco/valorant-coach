@@ -191,3 +191,62 @@ export interface Check {
   code: string;
   params?: Record<string, unknown>;
 }
+
+/** Um link de Aula com o minuto em que o assunto aparece. */
+export interface KnowledgeSource {
+  /** "canal · título da Aula" */
+  lesson: string;
+  /** "mm:ss"; vazio quando o link abre o vídeo todo. */
+  time: string;
+  url: string;
+  videoId?: string | undefined;
+}
+
+export interface Principle {
+  /** Estável, ex.: MIRA-01. */
+  id: string;
+  category: PrincipleCategory;
+  name: string;
+  rule: string;
+  /** A primeira frase da regra, a linha de resumo da tabela. */
+  summary: string;
+  /** "Na gravação" e "Nos dados": como o erro aparece. */
+  sections: { label: string; text: string }[];
+  sources: KnowledgeSource[];
+  /** Aulas diferentes que citam o Princípio (dois minutos da mesma Aula contam uma vez). */
+  lessonCount: number;
+}
+
+export interface ChecklistItem {
+  title: string;
+  description: string;
+  principles: string[];
+  sources: KnowledgeSource[];
+}
+
+export interface KnowledgeAgent {
+  name: string;
+  role: string;
+  /** A Aula foi lida por um modelo mais fraco. */
+  unreliable: boolean;
+  items: ChecklistItem[];
+}
+
+export interface KnowledgeLesson {
+  id: string;
+  title: string;
+  url: string;
+  channel: string | null;
+  agents: string[];
+  /** AAAA-MM-DD */
+  readOn: string;
+  unreliable: boolean;
+  /** Ids dos Princípios que citam a Aula. */
+  principles: string[];
+}
+
+export interface KnowledgeBase {
+  principles: Principle[];
+  agents: KnowledgeAgent[];
+  lessons: KnowledgeLesson[];
+}

@@ -11,6 +11,7 @@ import { AnalysesPage } from './pages/analyses/AnalysesPage.tsx';
 import { AuthPage } from './pages/AuthPage.tsx';
 import { ComingSoon } from './pages/ComingSoon.tsx';
 import { HomePage } from './pages/home/HomePage.tsx';
+import { KnowledgePage } from './pages/knowledge/KnowledgePage.tsx';
 import { MatchPage } from './pages/match/MatchPage.tsx';
 import { ProfilePage } from './pages/profile/ProfilePage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
@@ -57,7 +58,7 @@ const router = createBrowserRouter([
       { path: 'analyses/new', element: <ComingSoon title="common.newAnalysis" step={2} /> },
       { path: 'analyses/:matchId', element: <MatchPage /> },
       { path: 'profile', element: <ProfilePage /> },
-      { path: 'knowledge', element: <ComingSoon title="nav.knowledge" step={5} /> },
+      { path: 'knowledge', element: <KnowledgePage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
