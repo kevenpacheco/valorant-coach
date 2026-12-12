@@ -14,14 +14,16 @@ Roteiro do painel web para usar o coach por uma interface. Vocabulário: `GLOSSA
 ## Stack e organização
 
 ```
-dashboard/
-  api/      Fastify + Drizzle ORM + executor de Análises (TypeScript)
-  web/      React + Vite + React Router + TanStack Query + Tailwind + shadcn/ui (TypeScript)
+web/                 Next.js (App Router): telas em React + API em Route Handlers + Drizzle ORM + executor de Análises (TypeScript)
+  src/app/           rotas (páginas e /api/...)
+  src/views/         as telas
+  src/server/        só servidor: banco, sessões, handlers, serviços
 docker-compose.yml   só o Postgres, com volume persistente
 ```
 
-- A API e o front rodam com `npm run dev` fora do Docker: a API precisa enxergar a pasta de gravações e o ffmpeg do Windows.
-- A API importa o `scripts/lib/` existente (JS) sem reescrever.
+- Front e API são **um projeto só** (Next.js, `web/`; ver `docs/adr/0003-painel-em-nextjs-unico.md`). `npm run dashboard` roda o Next fora do Docker, em http://127.0.0.1:3000: ele precisa enxergar a pasta de gravações e o ffmpeg do Windows.
+- A checagem de sessão é feita no servidor (layout de `(app)`), e as rotas `/api/...` são Route Handlers que chamam funções em `src/server/handlers/` (testáveis sem subir o Next).
+- O servidor importa o `scripts/lib/` existente (JS) sem reescrever.
 - Testes do código novo em Vitest. O `npm run teste` atual continua.
 - **Idioma:** código, banco e API em inglês (tabelas em snake_case, no plural: `matches`, `findings`, `riot_accounts`). Interface em pt-BR, com os textos num arquivo de tradução desde o início. Os scripts antigos continuam em português (renomeá-los é uma tarefa separada). Documentação e commits continuam em português.
 
@@ -82,7 +84,7 @@ Regras completas (tokens, componentes, padrões e acessibilidade): `docs/design-
 5. Base de Conhecimento.
 6. Adaptar o `/analisar-partida` e o `perfil.md` ao banco, e aposentar o `historico.json`.
 
-**Mudança de ordem (2026-12-11):** as telas logadas vêm primeiro, com dados fictícios (`dashboard/web/src/mocks/`), e a integração com a API vem depois. Pronto: barra lateral, Início, Análises (os dois com `?mock=empty` para o estado vazio), Partida (`/analyses/2026-11-13-corrode`, com o Relatório do Claude e o do Gemini em abas), Perfil (agentes, Foco, Erros e Acertos por categoria, Evolução e linha do tempo dos Focos; `?mock=empty` para o estado vazio) e Base de Conhecimento (Princípios, Agentes e Aulas, com **dados reais**: o front lê `conhecimento/principios.md` e `conhecimento/aulas/*.md` na hora do build, sem passar pela API; ver `lib/knowledge-parse.ts`). "Nova análise" ainda é "Em construção".
+**Mudança de ordem (2026-12-11):** as telas logadas vêm primeiro, com dados fictícios (`web/src/mocks/`), e a integração com a API vem depois. Pronto: barra lateral, Início, Análises (os dois com `?mock=empty` para o estado vazio), Partida (`/analyses/2026-11-13-corrode`, com o Relatório do Claude e o do Gemini em abas), Perfil (agentes, Foco, Erros e Acertos por categoria, Evolução e linha do tempo dos Focos; `?mock=empty` para o estado vazio) e Base de Conhecimento (Princípios, Agentes e Aulas, com **dados reais**: a rota `/api/knowledge` lê `conhecimento/principios.md` e `conhecimento/aulas/*.md` no servidor; ver `lib/knowledge-parse.ts`). "Nova análise" ainda é "Em construção".
 
 ## Fase 2 (fora do escopo agora)
 
