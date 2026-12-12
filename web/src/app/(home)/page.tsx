@@ -6,10 +6,10 @@ import { Alert } from '@/components/ui/alert';
 import { t } from '@/i18n';
 import { errorText } from '@/lib/api';
 import { useHomeOverview } from '@/lib/home';
-import { AnalysisBanner } from './_home/AnalysisBanner.tsx';
-import { HomeHeader } from './_home/HomeHeader.tsx';
-import { LastMatchCard, TopMistakeCard } from './_home/Highlights.tsx';
-import { RecentMatches } from './_home/RecentMatches.tsx';
+import { AnalysisBanner } from './AnalysisBanner.tsx';
+import { HomeHeader } from './HomeHeader.tsx';
+import { LastMatchCard, TopMistakeCard } from './Highlights.tsx';
+import { RecentMatches } from './RecentMatches.tsx';
 
 export default function HomePage() {
   const { data, error, isPending } = useHomeOverview();
