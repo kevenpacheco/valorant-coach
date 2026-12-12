@@ -1,3 +1,15 @@
+## [0.10.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.9.0...v0.10.0) (2026-12-12)
+
+
+### Features
+
+* **dashboard:** cria a página Base de Conhecimento com dados reais ([184e28f](https://github.com/kevenpacheco/valorant-coach/commit/184e28f964c5614599c9f8ac2c0be9ae4239d0c5))
+
+
+### Bug Fixes
+
+* **dashboard:** mostra datas sem hora no dia certo ([8e5558b](https://github.com/kevenpacheco/valorant-coach/commit/8e5558bac45c7d021421f0a85da18b81b8e85dc5))
+
 ## [0.9.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.8.0...v0.9.0) (2026-12-12)
 
 
