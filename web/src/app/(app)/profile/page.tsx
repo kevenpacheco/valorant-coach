@@ -1,3 +1,43 @@
-import { ProfilePage } from '@/views/profile/ProfilePage';
+'use client';
 
-export default ProfilePage;
+import { EmptyState } from '@/components/EmptyState';
+import { FocusCard } from '@/components/FocusCard';
+import { RiotAccountSummary } from '@/components/RiotAccountSummary';
+import { Alert } from '@/components/ui/alert';
+import { t } from '@/i18n';
+import { errorText } from '@/lib/api';
+import { useProfile } from '@/lib/profile';
+import { AgentRecords } from './AgentRecords.tsx';
+import { EvolutionSection } from './EvolutionSection.tsx';
+import { FindingsTable } from './FindingsTable.tsx';
+import { FocusTimeline } from './FocusTimeline.tsx';
+
+export default function ProfilePage() {
+  const { data, error, isPending } = useProfile();
+
+  if (isPending) return <p className="text-muted">{t('common.loading')}</p>;
+  if (error) return <Alert>{errorText(error)}</Alert>;
+
+  return (
+    <div className="flex flex-col gap-6">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-3xl font-medium">{t('profile.title')}</h1>
+          <p className="text-sm leading-[17px] text-muted">{t('profile.subtitle')}</p>
+        </div>
+        {data.riotAccount && <RiotAccountSummary account={data.riotAccount} />}
+      </header>
+      {data.matches.length > 0 ? (
+        <>
+          <AgentRecords matches={data.matches} />
+          {data.focus && <FocusCard focus={data.focus} />}
+          <FindingsTable findings={data.findings} total={data.matches.length} />
+          <EvolutionSection matches={data.matches} />
+          {data.focusHistory.length > 0 && <FocusTimeline history={data.focusHistory} />}
+        </>
+      ) : (
+        <EmptyState title={t('profile.empty.title')} body={t('profile.empty.body')} />
+      )}
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import { AuthPage } from '@/views/AuthPage';
+import { AuthPage } from '../AuthPage';
 import { redirectAwayFromAuth } from '@/server/page-auth';
 
 export const dynamic = 'force-dynamic';
