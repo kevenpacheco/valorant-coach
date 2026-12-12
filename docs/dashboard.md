@@ -21,7 +21,7 @@ docker-compose.yml   só o Postgres, com volume persistente
 ```
 
 - Front e API são **um projeto só** (Next.js, `web/`; ver `docs/adr/0003-painel-em-nextjs-unico.md`). `npm run dashboard` roda o Next fora do Docker, em http://127.0.0.1:3000: ele precisa enxergar a pasta de gravações e o ffmpeg do Windows.
-- A checagem de sessão é feita no servidor (layout de `(app)`), e as rotas `/api/...` são Route Handlers que chamam funções em `src/server/handlers/` (testáveis sem subir o Next).
+- O acesso é decidido no servidor, antes de a página renderizar, pelo `src/proxy.ts` (sem sessão, cadastro ou login; logado em /login, início). A barra lateral só aparece para quem está logado (`components/Shell.tsx`). As rotas `/api/...` são Route Handlers que chamam funções em `src/server/handlers/` (testáveis sem subir o Next).
 - O servidor importa o `scripts/lib/` existente (JS) sem reescrever.
 - Testes do código novo em Vitest. O `npm run teste` atual continua.
 - **Idioma:** código, banco e API em inglês (tabelas em snake_case, no plural: `matches`, `findings`, `riot_accounts`). Interface em pt-BR, com os textos num arquivo de tradução desde o início. Os scripts antigos continuam em português (renomeá-los é uma tarefa separada). Documentação e commits continuam em português.
