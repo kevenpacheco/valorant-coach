@@ -15,7 +15,8 @@ Roteiro do painel web para usar o coach por uma interface. Vocabulário: `GLOSSA
 
 ```
 web/                 Next.js (App Router): telas em React + API em Route Handlers + Drizzle ORM + executor de Análises (TypeScript)
-  src/app/           rotas: cada page.tsx é a tela, com seus componentes na mesma pasta; /api/... são os Route Handlers
+  src/app/(web)/     as telas: cada page.tsx é uma rota, com seus componentes na mesma pasta
+  src/app/api/       os Route Handlers de /api/...
   src/server/        só servidor: banco, sessões, handlers, serviços
 docker-compose.yml   só o Postgres, com volume persistente
 ```
