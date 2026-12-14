@@ -9,8 +9,9 @@ import { isRateLimited } from '../rate-limit.ts';
 import { riotAccounts, userSettings } from '../db/schema.ts';
 import { ROOT } from '../env.ts';
 import { readApiKey } from '../lib/api-keys.ts';
+import { lookupRank, saveRank } from '../lib/rank.ts';
 import { listGeminiModels } from '../services/gemini.ts';
-import { fetchAccount, fetchMmr, HenrikError } from '../services/henrik.ts';
+import { fetchAccount, HenrikError } from '../services/henrik.ts';
 
 export type CheckStatus = 'ok' | 'warning' | 'error';
 
@@ -46,21 +47,13 @@ async function checkHenrik(db: Db, secretKey: Buffer, userId: string): Promise<C
 
   try {
     const info = await fetchAccount(key, account.name, account.tag);
-    const mmr = await fetchMmr(key, account.region, account.platform, account.name, account.tag).catch(() => null);
-    const tier = mmr?.current?.tier;
-    await db
-      .update(riotAccounts)
-      .set({
-        puuid: info.puuid,
-        rankTier: tier?.id ?? null,
-        rankName: tier?.name ?? null,
-        rankRr: mmr?.current?.rr ?? null,
-        rankCheckedAt: new Date(),
-      })
-      .where(eq(riotAccounts.userId, userId));
+    const rank = await lookupRank(key, account);
+    const tier = rank?.tier;
+    await db.update(riotAccounts).set({ puuid: info.puuid }).where(eq(riotAccounts.userId, userId));
+    await saveRank(db, userId, rank);
     const riotId = `${info.name}#${info.tag}`;
     return tier
-      ? { id, status: 'ok', code: 'henrik_ok', params: { riotId, rank: tier.name, rr: mmr?.current?.rr ?? null } }
+      ? { id, status: 'ok', code: 'henrik_ok', params: { riotId, rank: tier.name, rr: rank.rr } }
       : { id, status: 'warning', code: 'henrik_no_rank', params: { riotId } };
   } catch (e) {
     if (e instanceof HenrikError && (e.status === 401 || e.status === 403)) {

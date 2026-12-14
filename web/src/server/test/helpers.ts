@@ -20,6 +20,10 @@ const ROUTES: { pattern: RegExp; params: string[]; load: () => Promise<RouteModu
   { pattern: /^\/api\/settings\/gemini-models$/, params: [], load: () => import('../../app/api/settings/gemini-models/route.ts') as never },
   { pattern: /^\/api\/settings\/api-keys\/([^/]+)$/, params: ['provider'], load: () => import('../../app/api/settings/api-keys/[provider]/route.ts') as never },
   { pattern: /^\/api\/diagnostics$/, params: [], load: () => import('../../app/api/diagnostics/route.ts') as never },
+  { pattern: /^\/api\/overview$/, params: [], load: () => import('../../app/api/overview/route.ts') as never },
+  { pattern: /^\/api\/matches$/, params: [], load: () => import('../../app/api/matches/route.ts') as never },
+  { pattern: /^\/api\/matches\/([^/]+)$/, params: ['matchId'], load: () => import('../../app/api/matches/[matchId]/route.ts') as never },
+  { pattern: /^\/api\/profile$/, params: [], load: () => import('../../app/api/profile/route.ts') as never },
 ];
 
 interface InjectOptions {

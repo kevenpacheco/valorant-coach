@@ -41,3 +41,15 @@ export interface Mmr {
 
 export const fetchMmr = (apiKey: string, region: string, platform: string, name: string, tag: string) =>
   call<Mmr>(apiKey, `/valorant/v3/mmr/${path(region, platform, name, tag)}`);
+
+/** Os campos de uma Partida (v4) que o painel usa; o resto vai junto para o banco. */
+export interface RiotMatch {
+  metadata: { match_id: string; started_at: string; is_completed?: boolean; map?: { id?: string; name?: string } };
+  players: { puuid: string; tier?: { id?: number } }[];
+}
+
+/** As competitivas mais recentes (a HenrikDev devolve no máximo 10 por chamada). */
+export const fetchMatches = (apiKey: string, region: string, platform: string, name: string, tag: string) =>
+  call<RiotMatch[] | null>(apiKey, `/valorant/v4/matches/${path(region, platform, name, tag)}?mode=competitive&size=10`).then(
+    (found) => found ?? [],
+  );

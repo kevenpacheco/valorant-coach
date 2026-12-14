@@ -250,3 +250,34 @@ export interface KnowledgeBase {
   agents: KnowledgeAgent[];
   lessons: KnowledgeLesson[];
 }
+
+// O que a API já devolve: só o que vem da Riot. O resto das telas ainda é fictício (lib/riot.ts junta os dois).
+
+export interface RiotMatchSummary extends Omit<MatchSummary, 'rankName'> {
+  rankTier: number | null;
+  tradedDeaths: number;
+}
+
+export interface RiotRoundDeath {
+  round: number;
+  /** Tempo desde o começo do Round, M:SS (sem vídeo não há timestamp do vídeo). */
+  time: string;
+  killerAgent: string | null;
+  weapon: string | null;
+  location: string | null;
+  distance: number | null;
+  traded: boolean;
+  nearestAllyDistance: number | null;
+}
+
+export interface RiotMatchDetail extends RiotMatchSummary {
+  adr: number;
+  firstHalfSide: Side;
+  rounds: RoundResult[];
+  /** As mortes do jogador nos Rounds perdidos. */
+  roundDeaths: RiotRoundDeath[];
+}
+
+export interface RiotOverview {
+  riotAccount: HomeOverview['riotAccount'];
+}

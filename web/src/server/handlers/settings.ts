@@ -2,7 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { requireUser } from '../auth.ts';
 import type { AppContext } from '../context.ts';
-import { apiKeyProviders, riotAccounts, userApiKeys, userSettings } from '../db/schema.ts';
+import { apiKeyProviders, matches, riotAccounts, userApiKeys, userSettings } from '../db/schema.ts';
 import { json, noContent, parseBody, sendError } from '../http.ts';
 import { encrypt } from '../lib/crypto.ts';
 
@@ -81,12 +81,17 @@ export async function putRiotAccount(request: Request, ctx: AppContext) {
     current.tag.toLowerCase() === body.tag.toLowerCase() &&
     current.region === body.region;
   // A different Riot ID is another player: forget what was verified for the old one.
-  const reset = sameIdentity ? {} : { puuid: null, rankTier: null, rankName: null, rankRr: null, rankCheckedAt: null };
+  const reset = sameIdentity
+    ? {}
+    : { puuid: null, rankTier: null, rankName: null, rankRr: null, rankCheckedAt: null, matchesSyncedAt: null };
 
-  await db
-    .insert(riotAccounts)
-    .values({ userId, ...body })
-    .onConflictDoUpdate({ target: riotAccounts.userId, set: { ...body, ...reset } });
+  await db.transaction(async (tx) => {
+    if (!sameIdentity) await tx.delete(matches).where(eq(matches.userId, userId));
+    await tx
+      .insert(riotAccounts)
+      .values({ userId, ...body })
+      .onConflictDoUpdate({ target: riotAccounts.userId, set: { ...body, ...reset } });
+  });
   return noContent();
 }
 

@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, integer, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { check, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 const createdAt = () => timestamp('created_at', { withTimezone: true }).notNull().defaultNow();
 const updatedAt = () =>
@@ -41,9 +41,27 @@ export const riotAccounts = pgTable('riot_accounts', {
   rankName: text('rank_name'),
   rankRr: integer('rank_rr'),
   rankCheckedAt: timestamp('rank_checked_at', { withTimezone: true }),
+  matchesSyncedAt: timestamp('matches_synced_at', { withTimezone: true }),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });
+
+export const matches = pgTable(
+  'matches',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    riotMatchId: text('riot_match_id').notNull(),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    /** The HenrikDev response as received: the source of truth. */
+    raw: jsonb('raw').notNull(),
+    /** What `resumirPartida` makes of `raw` from this user's point of view. */
+    summary: jsonb('summary').notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.riotMatchId] }), index('matches_user_started_idx').on(t.userId, t.startedAt.desc())],
+);
 
 export const apiKeyProviders = ['gemini', 'henrik'] as const;
 export type ApiKeyProvider = (typeof apiKeyProviders)[number];

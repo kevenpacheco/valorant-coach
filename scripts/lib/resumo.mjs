@@ -1,4 +1,4 @@
-import { calloutMaisProximo, distanciaM } from './callouts.mjs';
+import { calloutMaisProximo, distanciaM } from './geometria.mjs';
 
 /** Janela para considerar que uma morte foi trocada. */
 export const TROCA_MS = 5000;
@@ -103,6 +103,7 @@ export function resumirPartida(partida, eu, callouts = []) {
           t: mmss(k.time_in_round_in_ms),
           t_ms: k.time_in_round_in_ms,
           por: rotulo(k.killer),
+          por_agente: jogadores.get(k.killer?.puuid)?.agent?.name ?? null,
           arma: k.weapon?.name ?? null,
           onde: local(k.location),
           de_onde: local(posicaoDe(k, k.killer?.puuid)),
