@@ -1,3 +1,12 @@
+## [0.11.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.10.1...v0.11.0) (2026-12-14)
+
+
+### Features
+
+* **painel:** avisa o que falta configurar, com link para o campo ([1f4e86a](https://github.com/kevenpacheco/valorant-coach/commit/1f4e86aa6f44e8a609e4ad38ac62c574e4fc4f13))
+* **painel:** busca as competitivas na HenrikDev e guarda no banco ([eb7a2f1](https://github.com/kevenpacheco/valorant-coach/commit/eb7a2f19bccd2d7b9cb5af3a2a8746a28ebde2ba))
+* **painel:** mostra os dados reais da Riot nas telas ([80976a8](https://github.com/kevenpacheco/valorant-coach/commit/80976a889c3cc33d262bee049e4348ef9344559b))
+
 ## [0.10.1](https://github.com/kevenpacheco/valorant-coach/compare/v0.10.0...v0.10.1) (2026-12-12)
 
 ## [0.10.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.9.0...v0.10.0) (2026-12-12)
