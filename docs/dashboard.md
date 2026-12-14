@@ -86,6 +86,8 @@ Regras completas (tokens, componentes, padrões e acessibilidade): `docs/design-
 
 **Mudança de ordem (2026-12-11):** as telas logadas vêm primeiro, com dados fictícios (`web/src/mocks/`), e a integração com a API vem depois. Pronto: barra lateral, Início, Análises (os dois com `?mock=empty` para o estado vazio), Partida (`/analyses/2026-11-13-corrode`, com o Relatório do Claude e o do Gemini em abas), Perfil (agentes, Foco, Erros e Acertos por categoria, Evolução e linha do tempo dos Focos; `?mock=empty` para o estado vazio) e Base de Conhecimento (Princípios, Agentes e Aulas, com **dados reais**: a rota `/api/knowledge` lê `conhecimento/principios.md` e `conhecimento/aulas/*.md` no servidor; ver `lib/knowledge-parse.ts`). "Nova análise" ainda é "Em construção".
 
+**Dados da Riot (2026-12-14):** Início, Análises, Partida e Perfil mostram as competitivas reais da HenrikDev (Conta Riot, Rank, números, Rounds, mortes, agentes e Evolução). O servidor guarda as Partidas na tabela `matches` e consulta a HenrikDev ao abrir a tela, no máximo a cada 5 minutos. O que depende da Análise continua fictício (status, Foco, Erros, Acertos, Mira, Relatórios e linha do tempo dos Focos): `web/src/lib/riot.ts` junta os dois, cada Partida real no lugar de uma fictícia. Esse arquivo e os `mocks/` saem quando a Análise pelo painel existir.
+
 ## Fase 2 (fora do escopo agora)
 
 Hospedagem, cadastro por convite, upload de vídeo (~1,1 GB por partida de 35 min a 4000 kbps), decisão sobre cobrança e registro na Riot, e o Claude pela API como alternativa ao Gemini.

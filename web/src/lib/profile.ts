@@ -1,17 +1,25 @@
 import { useQuery } from '@tanstack/react-query';
-import { mockEmptyProfile, mockProfile } from '../mocks/profile.ts';
+import { mockEmptyProfile } from '../mocks/profile.ts';
+import { api } from './api.ts';
 import { CATEGORIES } from './categories.ts';
 export { CATEGORIES };
 import { matchResult } from './home.ts';
 import { useMockEmpty } from './mock.ts';
-import type { MatchSummary, PrincipleCategory, Profile, ProfileFinding } from './types.ts';
+import { mergeProfile } from './riot.ts';
+import type { MatchSummary, PrincipleCategory, Profile, ProfileFinding, RiotMatchSummary, RiotOverview } from './types.ts';
 
-/** Dados fictícios por enquanto: na integração, troque só o queryFn pela chamada à API. */
+async function loadProfile() {
+  // Em sequência: a primeira chamada sincroniza com a HenrikDev e a segunda já lê o resultado.
+  const profile = await api<RiotOverview>('GET', '/api/profile');
+  return mergeProfile(profile, await api<RiotMatchSummary[]>('GET', '/api/matches'));
+}
+
+/** Partidas, agentes, Evolução e Rank são reais; Foco, Erros, Acertos e linha do tempo ainda são fictícios. */
 export function useProfile() {
   const empty = useMockEmpty();
   return useQuery({
     queryKey: ['profile', { empty }],
-    queryFn: async (): Promise<Profile> => (empty ? mockEmptyProfile : mockProfile),
+    queryFn: async (): Promise<Profile> => (empty ? mockEmptyProfile : loadProfile()),
   });
 }
 

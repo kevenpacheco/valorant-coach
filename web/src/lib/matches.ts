@@ -1,13 +1,27 @@
 import { useQuery } from '@tanstack/react-query';
-import { mockMatchDetails } from '../mocks/match.ts';
+import { api, ApiError } from './api.ts';
+import { mergeMatchDetail } from './riot.ts';
 import { t } from '../i18n/index.ts';
-import type { MatchDetail, RoundDeath, RoundResult, Side } from './types.ts';
+import type { MatchDetail, RiotMatchDetail, RiotMatchSummary, RoundDeath, RoundResult, Side } from './types.ts';
 
-/** Dados fictícios por enquanto: na integração, troque só o queryFn pela chamada à API (404 vira `null`). */
+async function loadMatch(id: string): Promise<MatchDetail | null> {
+  try {
+    const [detail, list] = await Promise.all([
+      api<RiotMatchDetail>('GET', `/api/matches/${encodeURIComponent(id)}`),
+      api<RiotMatchSummary[]>('GET', '/api/matches'),
+    ]);
+    return mergeMatchDetail(detail, list.findIndex((match) => match.id === id), list.length);
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 404) return null;
+    throw e;
+  }
+}
+
+/** Números, Rounds e mortes são reais; Relatórios e Mira ainda são fictícios. */
 export function useMatchDetail(id: string | undefined) {
   return useQuery({
     queryKey: ['match', id],
-    queryFn: async (): Promise<MatchDetail | null> => (id ? (mockMatchDetails[id] ?? null) : null),
+    queryFn: async (): Promise<MatchDetail | null> => (id ? loadMatch(id) : null),
   });
 }
 

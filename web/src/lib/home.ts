@@ -1,14 +1,22 @@
 import { useQuery } from '@tanstack/react-query';
-import { mockEmptyHome, mockHome } from '../mocks/home.ts';
+import { mockEmptyHome } from '../mocks/home.ts';
+import { api } from './api.ts';
 import { useMockEmpty } from './mock.ts';
-import type { HomeOverview, MatchSummary } from './types.ts';
+import { mergeHome } from './riot.ts';
+import type { HomeOverview, MatchSummary, RiotMatchSummary, RiotOverview } from './types.ts';
 
-/** Dados fictícios por enquanto: na integração, troque só o queryFn pela chamada à API. */
+async function loadHome() {
+  // Em sequência: a primeira chamada sincroniza com a HenrikDev e a segunda já lê o resultado.
+  const overview = await api<RiotOverview>('GET', '/api/overview');
+  return mergeHome(overview, await api<RiotMatchSummary[]>('GET', '/api/matches'));
+}
+
+/** Partidas, Conta Riot e Rank são reais; Foco, Erro mais recorrente e a etapa da Análise ainda são fictícios. */
 export function useHomeOverview() {
   const empty = useMockEmpty();
   return useQuery({
     queryKey: ['home', { empty }],
-    queryFn: async (): Promise<HomeOverview> => (empty ? mockEmptyHome : mockHome),
+    queryFn: async (): Promise<HomeOverview> => (empty ? mockEmptyHome : loadHome()),
   });
 }
 

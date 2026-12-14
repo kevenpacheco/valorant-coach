@@ -1,14 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
-import { mockMatches } from '../mocks/analyses.ts';
+import { api } from './api.ts';
 import { useMockEmpty } from './mock.ts';
-import type { MatchListItem } from './types.ts';
+import { mergeMatches } from './riot.ts';
+import type { MatchListItem, RiotMatchSummary } from './types.ts';
 
-/** Dados fictícios por enquanto: na integração, troque só o queryFn pela chamada à API. */
+/** As Partidas são reais; o status da Análise ainda é fictício. */
 export function useMatches() {
   const empty = useMockEmpty();
   return useQuery({
     queryKey: ['matches', { empty }],
-    queryFn: async (): Promise<MatchListItem[]> => (empty ? [] : mockMatches),
+    queryFn: async (): Promise<MatchListItem[]> => (empty ? [] : mergeMatches(await api<RiotMatchSummary[]>('GET', '/api/matches'))),
   });
 }
 
