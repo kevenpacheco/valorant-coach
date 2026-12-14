@@ -1,3 +1,10 @@
+## [0.12.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.11.0...v0.12.0) (2026-12-14)
+
+
+### Features
+
+* **painel:** skeleton no lugar do texto de carregando ([25262ae](https://github.com/kevenpacheco/valorant-coach/commit/25262ae763ce272a52ae3c313bdeb2eb364f56f0))
+
 ## [0.11.0](https://github.com/kevenpacheco/valorant-coach/compare/v0.10.1...v0.11.0) (2026-12-14)
 
 
