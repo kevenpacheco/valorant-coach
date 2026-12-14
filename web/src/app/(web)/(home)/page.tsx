@@ -1,24 +1,36 @@
 'use client';
 
 import { EmptyState } from '@/components/EmptyState';
-import { FocusCard } from '@/components/FocusCard';
+import { FocusCard, FocusSkeleton } from '@/components/FocusCard';
 import { SetupNotice } from '@/components/SetupNotice';
 import { Alert } from '@/components/ui/alert';
+import { PageSkeleton } from '@/components/ui/skeleton';
 import { t } from '@/i18n';
 import { errorText } from '@/lib/api';
 import { useHomeOverview } from '@/lib/home';
 import { setupIssue } from '@/lib/setup';
 import { AnalysisBanner } from './AnalysisBanner.tsx';
-import { HomeHeader } from './HomeHeader.tsx';
-import { HighlightsPlaceholder, LastMatchCard, TopMistakeCard } from './Highlights.tsx';
-import { RecentMatches, RecentMatchesPlaceholder } from './RecentMatches.tsx';
+import { HomeHeader, HomeHeaderSkeleton } from './HomeHeader.tsx';
+import { HighlightsPlaceholder, HighlightsSkeleton, LastMatchCard, TopMistakeCard } from './Highlights.tsx';
+import { RecentMatches, RecentMatchesPlaceholder, RecentMatchesSkeleton } from './RecentMatches.tsx';
 
 const NO_FOCUS = { title: '—', detail: '—', drill: '—' };
+
+function HomeSkeleton() {
+  return (
+    <PageSkeleton>
+      <HomeHeaderSkeleton />
+      <FocusSkeleton />
+      <HighlightsSkeleton />
+      <RecentMatchesSkeleton />
+    </PageSkeleton>
+  );
+}
 
 export default function HomePage() {
   const { data, error, isPending } = useHomeOverview();
 
-  if (isPending) return <p className="text-muted">{t('common.loading')}</p>;
+  if (isPending) return <HomeSkeleton />;
   if (error) {
     const issue = setupIssue(error);
     if (!issue) return <Alert>{errorText(error)}</Alert>;

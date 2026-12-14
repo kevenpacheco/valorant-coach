@@ -2,6 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { AgentPortrait } from '@/components/AgentPortrait';
 import { AnalysisStatus } from '@/components/AnalysisStatus';
+import { Skeleton, SkeletonLine } from '@/components/ui/skeleton';
 import { t, type MessageKey } from '@/i18n';
 import { matchResult } from '@/lib/home';
 import type { MatchListItem } from '@/lib/types';
@@ -64,27 +65,70 @@ function Row({ match }: { match: MatchListItem }) {
   );
 }
 
+const TABLE = 'w-full min-w-[680px] table-fixed text-left text-sm [&_td:first-child]:pl-3 [&_th:first-child]:pl-3';
+
+function TableHead() {
+  return (
+    <thead>
+      <tr className="h-[31px]">
+        {COLUMNS.map(({ label, width }) => (
+          <th key={label} scope="col" className={cn('text-xs font-semibold uppercase tracking-wider text-muted', width)}>
+            {t(label)}
+          </th>
+        ))}
+        <th scope="col">
+          <span className="sr-only">{t('match.columns.actions')}</span>
+        </th>
+      </tr>
+    </thead>
+  );
+}
+
 export function MatchList({ matches }: { matches: MatchListItem[] }) {
   return (
     <section className="flex flex-col gap-4">
       <h2 className="text-2xl font-medium leading-[29px]">{t('analyses.list')}</h2>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[680px] table-fixed text-left text-sm [&_td:first-child]:pl-3 [&_th:first-child]:pl-3">
-          <thead>
-            <tr className="h-[31px]">
-              {COLUMNS.map(({ label, width }) => (
-                <th key={label} scope="col" className={cn('text-xs font-semibold uppercase tracking-wider text-muted', width)}>
-                  {t(label)}
-                </th>
-              ))}
-              <th scope="col">
-                <span className="sr-only">{t('match.columns.actions')}</span>
-              </th>
-            </tr>
-          </thead>
+        <table className={TABLE}>
+          <TableHead />
           <tbody>
             {matches.map((match) => (
               <Row key={match.id} match={match} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+// Larguras das barras na ordem de COLUMNS; agente e status são blocos inteiros.
+const CELLS = [
+  { line: 'w-16' },
+  { line: 'w-12' },
+  { block: 'h-6 w-6' },
+  { line: 'w-[70px]' },
+  { line: 'w-[42px]' },
+  { block: 'h-6 w-[73px]' },
+];
+
+export function MatchListSkeleton() {
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="text-2xl font-medium leading-[29px]">{t('analyses.list')}</h2>
+      <div className="overflow-x-auto">
+        <table className={TABLE}>
+          <TableHead />
+          <tbody>
+            {[0, 1, 2, 3, 4, 5, 6].map((row) => (
+              <tr key={row} className="h-10 odd:bg-surface">
+                {CELLS.map(({ line, block }, i) => (
+                  <td key={i}>{line ? <SkeletonLine className="h-[17px]" width={line} /> : <Skeleton className={block} />}</td>
+                ))}
+                <td className="pr-3 xl:pr-[38px]">
+                  <Skeleton className="ml-auto h-4 w-4" />
+                </td>
+              </tr>
             ))}
           </tbody>
         </table>

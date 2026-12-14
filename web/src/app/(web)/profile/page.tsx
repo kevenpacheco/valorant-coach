@@ -1,32 +1,45 @@
 'use client';
 
 import { EmptyState } from '@/components/EmptyState';
-import { FocusCard } from '@/components/FocusCard';
-import { RiotAccountSummary } from '@/components/RiotAccountSummary';
+import { FocusCard, FocusSkeleton } from '@/components/FocusCard';
+import { PageTitle } from '@/components/PageTitle';
+import { RiotAccountSkeleton, RiotAccountSummary } from '@/components/RiotAccountSummary';
 import { SetupNotice } from '@/components/SetupNotice';
 import { Alert } from '@/components/ui/alert';
+import { PageSkeleton } from '@/components/ui/skeleton';
 import { t } from '@/i18n';
 import { errorText } from '@/lib/api';
 import { setupIssue } from '@/lib/setup';
 import { useProfile } from '@/lib/profile';
-import { AgentRecords } from './AgentRecords.tsx';
+import { AgentRecords, AgentRecordsSkeleton } from './AgentRecords.tsx';
 import { EvolutionSection } from './EvolutionSection.tsx';
-import { FindingsTable } from './FindingsTable.tsx';
+import { FindingsTable, FindingsTableSkeleton } from './FindingsTable.tsx';
 import { FocusTimeline } from './FocusTimeline.tsx';
+
+function ProfileSkeleton() {
+  return (
+    <PageSkeleton>
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <PageTitle title={t('profile.title')} subtitle={t('profile.subtitle')} />
+        <RiotAccountSkeleton />
+      </header>
+      <AgentRecordsSkeleton />
+      <FocusSkeleton />
+      <FindingsTableSkeleton />
+    </PageSkeleton>
+  );
+}
 
 export default function ProfilePage() {
   const { data, error, isPending } = useProfile();
 
-  if (isPending) return <p className="text-muted">{t('common.loading')}</p>;
+  if (isPending) return <ProfileSkeleton />;
   if (error) {
     const issue = setupIssue(error);
     if (!issue) return <Alert>{errorText(error)}</Alert>;
     return (
       <div className="flex flex-col gap-6">
-        <header className="flex flex-col gap-1">
-          <h1 className="text-3xl font-medium">{t('profile.title')}</h1>
-          <p className="text-sm leading-[17px] text-muted">{t('profile.subtitle')}</p>
-        </header>
+        <PageTitle title={t('profile.title')} subtitle={t('profile.subtitle')} />
         <SetupNotice issue={issue} />
       </div>
     );
@@ -35,10 +48,7 @@ export default function ProfilePage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-3xl font-medium">{t('profile.title')}</h1>
-          <p className="text-sm leading-[17px] text-muted">{t('profile.subtitle')}</p>
-        </div>
+        <PageTitle title={t('profile.title')} subtitle={t('profile.subtitle')} />
         {data.riotAccount && <RiotAccountSummary account={data.riotAccount} />}
       </header>
       {data.matches.length > 0 ? (

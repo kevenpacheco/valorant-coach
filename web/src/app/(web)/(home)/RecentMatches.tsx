@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { AgentPortrait } from '@/components/AgentPortrait';
+import { Skeleton, SkeletonLine } from '@/components/ui/skeleton';
 import { t, type MessageKey } from '@/i18n';
 import { averages, matchResult, trend, type Result } from '@/lib/home';
 import type { MatchSummary } from '@/lib/types';
@@ -25,7 +26,7 @@ function Trend({ value, text }: { value: ReturnType<typeof trend>; text: string 
   );
 }
 
-function Metric({ label, value, children }: { label: string; value: string | number; children?: ReactNode }) {
+function Metric({ label, value, children }: { label: string; value: ReactNode; children?: ReactNode }) {
   return (
     <div className="chamfer flex flex-col gap-1 bg-surface p-4">
       <h3 className="font-sans text-xs font-semibold leading-[15px] tracking-wider text-muted">{label}</h3>
@@ -173,6 +174,49 @@ export function RecentMatchesPlaceholder() {
                   <td key={label}>
                     {label === 'match.columns.agent' ? <span className="block h-6 w-6 bg-raised" aria-hidden /> : NONE}
                   </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+// Larguras das barras de cada coluna, na ordem de COLUMNS; o `null` é o quadrado do retrato.
+const CELL_WIDTHS = ['w-16', 'w-12', null, 'w-[66px]', 'w-10', 'w-[18px]', 'w-6', 'w-2'];
+const METRIC_WIDTHS = ['w-[104px]', 'w-[97px]', 'w-11', 'w-[57px]', 'w-4'];
+
+export function RecentMatchesSkeleton() {
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="text-2xl font-medium leading-[29px]">{t('home.recent.title', { count: 5 })}</h2>
+      <div className="grid grid-cols-2 gap-[15px] md:grid-cols-3 xl:grid-cols-5">
+        {LABELS.map((label, i) => (
+          <Metric key={label} label={t(label)} value={<SkeletonLine className="h-9" width={METRIC_WIDTHS[i]!} />}>
+            {/* Em "Resultado" são os quadrados de V e D; nas médias, a tendência. */}
+            <div className="flex h-[18px] items-center gap-1">
+              {i === 0 ? (
+                [0, 1, 2, 3, 4].map((chip) => <Skeleton key={chip} className="h-[18px] w-5" />)
+              ) : (
+                <>
+                  <Skeleton className="h-3.5 w-3.5" />
+                  <Skeleton className="h-2.5 w-[74px]" />
+                </>
+              )}
+            </div>
+          </Metric>
+        ))}
+      </div>
+      <div className="overflow-x-auto">
+        <table className={TABLE}>
+          <TableHead />
+          <tbody>
+            {[0, 1, 2, 3, 4].map((row) => (
+              <tr key={row} className="h-10 odd:bg-surface">
+                {CELL_WIDTHS.map((width, i) => (
+                  <td key={i}>{width ? <SkeletonLine className="h-[17px]" width={width} /> : <Skeleton className="h-6 w-6" />}</td>
                 ))}
               </tr>
             ))}

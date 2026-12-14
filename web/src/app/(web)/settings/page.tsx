@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Input, Select } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PageSkeleton, Skeleton, SkeletonLine } from '@/components/ui/skeleton';
 import { t, tDynamic } from '@/i18n';
 import { api, errorText } from '@/lib/api';
 import type { ApiKeyStatus, Check, Settings } from '@/lib/types';
@@ -249,12 +250,81 @@ function useFocusOnHash(ready: boolean) {
   }, [ready]);
 }
 
+function FieldSkeleton({ label }: { label: string }) {
+  return (
+    <div>
+      <Label>{label}</Label>
+      <Skeleton className="h-10" />
+    </div>
+  );
+}
+
+function KeySkeleton({ label, help }: { label: string; help: string }) {
+  return (
+    <div className="border-t border-line pt-4 first:border-t-0 first:pt-0">
+      <div className="mb-1.5 flex items-center justify-between gap-3">
+        <Label className="mb-0">{label}</Label>
+        <Skeleton className="h-2.5 w-[106px]" />
+      </div>
+      <div className="flex gap-2">
+        <Skeleton className="h-10 flex-1" />
+        <Skeleton className="chamfer-sm h-10 w-[86px]" />
+        <Skeleton className="chamfer-sm h-10 w-[98px]" />
+      </div>
+      <p className="mt-1 text-xs text-muted">{help}</p>
+    </div>
+  );
+}
+
+/** Os três primeiros cards: os de baixo ficam fora da tela. */
+function SettingsSkeleton() {
+  return (
+    <PageSkeleton className="mx-auto max-w-[960px] gap-0">
+      <h1 className="mb-8 text-3xl">{t('settings.title')}</h1>
+      <div className="flex flex-col gap-6">
+        <Card>
+          <CardTitle>{t('settings.riot.title')}</CardTitle>
+          <CardDescription>{t('settings.riot.description')}</CardDescription>
+          <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-[1fr_7rem] gap-3">
+              <FieldSkeleton label={t('settings.riot.name')} />
+              <FieldSkeleton label={t('settings.riot.tag')} />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <FieldSkeleton label={t('settings.riot.region')} />
+              <FieldSkeleton label={t('settings.riot.platform')} />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <SkeletonLine className="h-[19px]" width="w-20" />
+              <Skeleton className="chamfer-sm h-10 w-[86px]" />
+            </div>
+          </div>
+          <Skeleton className="mt-5 h-[59px]" />
+        </Card>
+        <Card>
+          <CardTitle>{t('settings.keys.title')}</CardTitle>
+          <CardDescription>{t('settings.keys.description')}</CardDescription>
+          <div className="flex flex-col gap-4">
+            <KeySkeleton label={t('settings.keys.gemini')} help={t('settings.keys.geminiHelp')} />
+            <KeySkeleton label={t('settings.keys.henrik')} help={t('settings.keys.henrikHelp')} />
+          </div>
+        </Card>
+        <Card>
+          <CardTitle>{t('settings.diagnostics.title')}</CardTitle>
+          <CardDescription>{t('settings.diagnostics.description')}</CardDescription>
+          <Skeleton className="chamfer-sm h-10 w-[169px]" />
+        </Card>
+      </div>
+    </PageSkeleton>
+  );
+}
+
 export default function SettingsPage() {
   const { data, error, isPending } = useQuery({ queryKey: settingsKey, queryFn: () => api<Settings>('GET', '/api/settings') });
 
   useFocusOnHash(data !== undefined);
 
-  if (isPending) return <p className="text-muted">{t('common.loading')}</p>;
+  if (isPending) return <SettingsSkeleton />;
   if (error) return <Alert>{errorText(error)}</Alert>;
 
   return (

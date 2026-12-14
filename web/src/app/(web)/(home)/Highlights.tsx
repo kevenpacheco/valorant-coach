@@ -1,8 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { AgentPortrait } from '@/components/AgentPortrait';
 import { PrincipleTag } from '@/components/PrincipleTag';
 import { buttonVariants } from '@/components/ui/button';
+import { Skeleton, SkeletonLine } from '@/components/ui/skeleton';
 import { t } from '@/i18n';
 import { matchResult } from '@/lib/home';
 import type { MatchSummary, TopMistake } from '@/lib/types';
@@ -28,7 +30,7 @@ export function TopMistakeCard({ mistake }: { mistake: TopMistake }) {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string | number }) {
+function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5">
       <dt className="text-xs font-semibold uppercase leading-[15px] tracking-wider text-muted">{label}</dt>
@@ -96,6 +98,46 @@ export function HighlightsPlaceholder() {
           <Stat label={t('match.metrics.hs')} value={NONE} />
           <Stat label={t('match.metrics.isolatedDeaths')} value={NONE} />
         </dl>
+      </section>
+    </div>
+  );
+}
+
+/** Os dois cards enquanto os dados carregam: os títulos fixos aparecem, o resto é bloco. */
+export function HighlightsSkeleton() {
+  return (
+    <div className="grid gap-6 xl:grid-cols-2">
+      <section className="chamfer flex min-h-[232px] flex-col gap-3 border-l-2 border-brand bg-surface py-6 pr-6 pl-[22px]">
+        <h2 className="text-sm font-medium leading-[17px] tracking-widest text-brand">{t('home.topMistake.title')}</h2>
+        <div className="flex gap-2">
+          {[0, 1, 2].map((tag) => (
+            <Skeleton key={tag} className="h-[19px] w-14" />
+          ))}
+        </div>
+        <SkeletonLine className="h-[22px]" width="w-[274px]" />
+        <div>
+          <SkeletonLine className="h-[17px]" width="w-full" />
+          <SkeletonLine className="h-[17px]" width="w-[60%]" />
+        </div>
+        <p className="text-xs font-semibold uppercase leading-[15px] tracking-wider text-muted">{t('home.topMistake.fix')}</p>
+        <SkeletonLine className="h-[17px]" width="w-full" />
+      </section>
+      <section className="chamfer flex min-h-[232px] flex-col items-start gap-3 bg-surface px-6 pt-6 pb-4">
+        <h2 className="text-sm font-medium leading-[17px] tracking-widest text-muted">{t('home.lastMatch.title')}</h2>
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-2.5">
+            <Skeleton className="h-8 w-8" />
+            <SkeletonLine className="h-[22px]" width="w-[180px]" />
+          </div>
+          <SkeletonLine className="h-[17px]" width="w-[204px]" />
+        </div>
+        <dl className="flex gap-8">
+          <Stat label={t('match.metrics.kda')} value={<SkeletonLine className="h-[29px]" width="w-[75px]" />} />
+          <Stat label={t('match.metrics.acs')} value={<SkeletonLine className="h-[29px]" width="w-[33px]" />} />
+          <Stat label={t('match.metrics.hs')} value={<SkeletonLine className="h-[29px]" width="w-[46px]" />} />
+          <Stat label={t('match.metrics.isolatedDeaths')} value={<SkeletonLine className="h-[29px]" width="w-3.5" />} />
+        </dl>
+        <Skeleton className="chamfer-sm h-10 w-[158px]" />
       </section>
     </div>
   );

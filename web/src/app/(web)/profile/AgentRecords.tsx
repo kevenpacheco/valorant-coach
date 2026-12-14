@@ -1,4 +1,5 @@
 import { AgentPortrait } from '@/components/AgentPortrait';
+import { Skeleton, SkeletonLine } from '@/components/ui/skeleton';
 import { t } from '@/i18n';
 import { agentRecords, type AgentRecord } from '@/lib/profile';
 import type { MatchSummary } from '@/lib/types';
@@ -14,12 +15,15 @@ function recordText({ matches, wins, draws, losses }: AgentRecord) {
   return parts.join(' · ');
 }
 
+const GRID = 'grid grid-cols-3 gap-6';
+const CARD = 'chamfer flex min-w-0 items-center gap-3 bg-surface p-4';
+
 /** Um card por agente jogado, do mais jogado para o menos. */
 export function AgentRecords({ matches }: { matches: MatchSummary[] }) {
   return (
-    <ul aria-label={t('profile.agents.label')} className="grid grid-cols-3 gap-6">
+    <ul aria-label={t('profile.agents.label')} className={GRID}>
       {agentRecords(matches).map((record) => (
-        <li key={record.agent} className="chamfer flex min-w-0 items-center gap-3 bg-surface p-4">
+        <li key={record.agent} className={CARD}>
           <AgentPortrait agent={record.agent} className="h-10 w-10" />
           <div className="flex min-w-0 flex-col gap-0.5">
             <h2 className="text-lg font-medium leading-[22px]">{record.agent}</h2>
@@ -28,5 +32,21 @@ export function AgentRecords({ matches }: { matches: MatchSummary[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+export function AgentRecordsSkeleton() {
+  return (
+    <div className={GRID}>
+      {[0, 1, 2].map((card) => (
+        <div key={card} className={CARD}>
+          <Skeleton className="h-10 w-10 shrink-0" />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <SkeletonLine className="h-[22px]" width="w-11" />
+            <SkeletonLine className="h-[17px]" width="w-[113px]" />
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

@@ -9,6 +9,9 @@ export interface TabItem<T extends string> {
 export const tabButtonId = (prefix: string, id: string) => `${prefix}-tab-${id}`;
 export const tabPanelId = (prefix: string) => `${prefix}-panel`;
 
+const LIST = 'flex gap-1';
+const TAB = 'px-4 py-2.5 font-display text-sm font-medium uppercase leading-[19px] tracking-wider';
+
 /** Abas no padrão dos Relatórios. Setas e Home/End trocam de aba; o painel da aba ativa tem `id={tabPanelId(prefix)}`. */
 export function Tabs<T extends string>({
   tabs,
@@ -38,7 +41,7 @@ export function Tabs<T extends string>({
   }
 
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1">
+    <div role="tablist" aria-label={label} className={LIST}>
       {tabs.map(({ id, label: text }, index) => {
         const selected = id === active;
         return (
@@ -56,7 +59,8 @@ export function Tabs<T extends string>({
             onClick={() => onChange(id)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
-              'px-4 py-2.5 font-display text-sm font-medium uppercase leading-[19px] tracking-wider transition-colors',
+              TAB,
+              'transition-colors',
               selected ? 'bg-raised text-bone' : 'text-muted hover:bg-raised hover:text-bone',
             )}
           >
@@ -64,6 +68,19 @@ export function Tabs<T extends string>({
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/** As abas enquanto a página carrega: rótulos fixos, sem clique, a primeira marcada. */
+export function TabsSkeleton({ labels }: { labels: string[] }) {
+  return (
+    <div className={LIST}>
+      {labels.map((label, index) => (
+        <span key={label} className={cn(TAB, index === 0 ? 'bg-raised text-bone' : 'text-muted')}>
+          {label}
+        </span>
+      ))}
     </div>
   );
 }

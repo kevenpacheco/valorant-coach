@@ -156,6 +156,21 @@ Um card é um assunto. Título curto e substantivo; a descrição diz para que s
 
 Aparece logo acima do botão que causou a mensagem.
 
+### Skeleton
+
+```tsx
+<PageSkeleton>                                        // a página inteira enquanto carrega
+  <Skeleton className="h-10 w-10" />                  // imagem, botão, campo
+  <SkeletonLine className="h-[17px]" width="w-16" />  // uma linha de texto
+</PageSkeleton>
+```
+
+- Texto fixo (título, rótulo, cabeçalho de tabela) aparece de verdade; só o que vem dos dados vira bloco.
+- O skeleton tem o mesmo tamanho do conteúdo, para a página não pular. Por isso fica no arquivo do componente que ele imita e reusa as classes dele.
+- O que pode não existir (ex.: Análise em andamento) fica de fora, e página longa só vai até a primeira dobra.
+- Blocos em `bg-line` (o `raised` quase some sobre os cards), com `animate-pulse`, parado para quem pede menos movimento.
+- `PageSkeleton` avisa "Carregando…" ao leitor de tela.
+
 ### Logo, Footer e Layout
 
 - `Logo`: mira vermelha + nome do painel (`APP_NAME`, em `web/src/lib/app.ts`).
@@ -175,7 +190,7 @@ Aparece logo acima do botão que causou a mensagem.
 | **Rank** | Ícone + nome em português (do valorant-api) + RR em `text-muted`. |
 | **Status da Análise** | na fila: `muted` · rodando: `bone` com indicador de progresso · interrompida: `warn` · falhou: `brand` · pronta: `ok`. Sempre com ícone e texto. |
 | **Diagnóstico** | Um item por verificação: ícone de status, nome em negrito e a mensagem em `text-sm text-muted`. |
-| **Carregando** | "Carregando…" em `text-muted`. |
+| **Carregando** | Skeleton da página (ver [Skeleton](#skeleton)). Botão em ação segue com o texto trocado ("Salvando…", "Testando…"). |
 | **Lista vazia** | Uma frase dizendo o que falta e a ação que resolve (ex.: "Nenhuma Partida analisada. Nova análise"). |
 | **Erro da API** | `Alert` com o texto traduzido do código (`errors.<code>`). Nunca mostre stack ou JSON cru. |
 | **Falta configurar** | `SetupNotice`: card com acento `warn`, um item para cada coisa que falta e o link que abre Configurações já no campo. No Início, a estrutura da página continua abaixo, com "—" no lugar dos dados e sem "Nova análise". Em Análises e Perfil, só o título e o aviso. |
