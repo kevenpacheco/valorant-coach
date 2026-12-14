@@ -7,6 +7,8 @@ import { t } from '@/i18n';
 import { matchResult } from '@/lib/home';
 import type { MatchSummary, TopMistake } from '@/lib/types';
 
+const NONE = '—';
+
 export function TopMistakeCard({ mistake }: { mistake: TopMistake }) {
   return (
     <section className="chamfer flex flex-col gap-3 border-l-2 border-brand bg-surface py-6 pr-6 pl-[22px]">
@@ -65,5 +67,36 @@ export function LastMatchCard({ match }: { match: MatchSummary }) {
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
     </section>
+  );
+}
+
+/** Os dois cards sem dado nenhum: a estrutura do Início enquanto falta configurar. */
+export function HighlightsPlaceholder() {
+  return (
+    <div className="grid gap-6 xl:grid-cols-2">
+      <section className="chamfer flex min-h-[232px] flex-col gap-3 border-l-2 border-brand bg-surface py-6 pr-6 pl-[22px]">
+        <h2 className="text-sm font-medium leading-[17px] tracking-widest text-brand">{t('home.topMistake.title')}</h2>
+        <h3 className="text-lg font-medium leading-[22px]">{NONE}</h3>
+        <p className="text-sm leading-[17px]">{NONE}</p>
+        <p className="text-xs font-semibold uppercase leading-[15px] tracking-wider text-muted">{t('home.topMistake.fix')}</p>
+        <p className="text-sm leading-[17px] text-muted">{NONE}</p>
+      </section>
+      <section className="chamfer flex min-h-[232px] flex-col items-start gap-3 bg-surface px-6 pt-6 pb-4">
+        <h2 className="text-sm font-medium leading-[17px] tracking-widest text-muted">{t('home.lastMatch.title')}</h2>
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-2.5">
+            <span className="h-8 w-8 bg-raised" aria-hidden />
+            <h3 className="text-lg font-medium leading-[22px]">{NONE}</h3>
+          </div>
+          <p className="text-sm leading-[17px] text-muted">{NONE}</p>
+        </div>
+        <dl className="flex gap-8">
+          <Stat label={t('match.metrics.kda')} value={NONE} />
+          <Stat label={t('match.metrics.acs')} value={NONE} />
+          <Stat label={t('match.metrics.hs')} value={NONE} />
+          <Stat label={t('match.metrics.isolatedDeaths')} value={NONE} />
+        </dl>
+      </section>
+    </div>
   );
 }

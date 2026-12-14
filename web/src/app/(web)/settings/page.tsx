@@ -239,8 +239,20 @@ function DiagnosticsCard() {
   );
 }
 
+/** Os avisos das outras telas apontam para um campo (/settings#key-henrik): ele só existe depois que os dados chegam. */
+function useFocusOnHash(ready: boolean) {
+  useEffect(() => {
+    if (!ready) return;
+    const field = document.getElementById(window.location.hash.slice(1));
+    field?.scrollIntoView({ block: 'center' });
+    field?.focus({ preventScroll: true });
+  }, [ready]);
+}
+
 export default function SettingsPage() {
   const { data, error, isPending } = useQuery({ queryKey: settingsKey, queryFn: () => api<Settings>('GET', '/api/settings') });
+
+  useFocusOnHash(data !== undefined);
 
   if (isPending) return <p className="text-muted">{t('common.loading')}</p>;
   if (error) return <Alert>{errorText(error)}</Alert>;

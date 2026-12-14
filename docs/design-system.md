@@ -178,6 +178,7 @@ Aparece logo acima do botão que causou a mensagem.
 | **Carregando** | "Carregando…" em `text-muted`. |
 | **Lista vazia** | Uma frase dizendo o que falta e a ação que resolve (ex.: "Nenhuma Partida analisada. Nova análise"). |
 | **Erro da API** | `Alert` com o texto traduzido do código (`errors.<code>`). Nunca mostre stack ou JSON cru. |
+| **Falta configurar** | `SetupNotice`: card com acento `warn`, um item para cada coisa que falta e o link que abre Configurações já no campo. No Início, a estrutura da página continua abaixo, com "—" no lugar dos dados e sem "Nova análise". Em Análises e Perfil, só o título e o aviso. |
 | **Origem** de um Achado | Etiquetas no cabeçalho do card. Se qualquer parte da afirmação vem do vídeo, o card leva "Gemini", mesmo que o resto venha da Riot. |
 | **Card de Achado** | Cabeçalho (timestamp com ícone `Play` na cor do acento, Princípios, origem), título, o que aconteceu e, por fim, "Como corrigir" (Erro) ou "Por que repetir" (Acerto). Duas colunas com `gap-6`. |
 | **Métrica** | Card com `chamfer`, sem acento: rótulo no estilo de `Label` e valor em `font-display text-3xl tabular-nums`. Em linha, no topo da Partida. |

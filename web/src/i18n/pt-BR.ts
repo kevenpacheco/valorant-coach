@@ -393,6 +393,17 @@ export const ptBR = {
       },
     },
   },
+  setup: {
+    title: 'Falta configurar',
+    heading: 'O painel ainda não consegue buscar as suas Partidas',
+    issues: {
+      riot_account_missing: { text: 'Conta Riot: falta o nome e a tag do jogador.', action: 'Preencher Riot ID' },
+      henrik_missing_key: { text: 'Chave da HenrikDev: é com ela que o painel busca as Partidas.', action: 'Cadastrar chave' },
+      henrik_invalid_key: { text: 'A HenrikDev recusou a sua chave.', action: 'Trocar chave' },
+      riot_account_not_found: { text: 'Conta Riot não encontrada: confira o nome e a tag.', action: 'Corrigir Riot ID' },
+      henrik_error: { text: 'Não deu para falar com a HenrikDev. Tente de novo em instantes.', action: '' },
+    },
+  },
   errors: {
     unauthenticated: 'Sua sessão expirou. Entre de novo.',
     invalid_credentials: 'E-mail ou senha incorretos.',

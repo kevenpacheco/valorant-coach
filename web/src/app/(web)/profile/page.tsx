@@ -3,9 +3,11 @@
 import { EmptyState } from '@/components/EmptyState';
 import { FocusCard } from '@/components/FocusCard';
 import { RiotAccountSummary } from '@/components/RiotAccountSummary';
+import { SetupNotice } from '@/components/SetupNotice';
 import { Alert } from '@/components/ui/alert';
 import { t } from '@/i18n';
 import { errorText } from '@/lib/api';
+import { setupIssue } from '@/lib/setup';
 import { useProfile } from '@/lib/profile';
 import { AgentRecords } from './AgentRecords.tsx';
 import { EvolutionSection } from './EvolutionSection.tsx';
@@ -16,7 +18,19 @@ export default function ProfilePage() {
   const { data, error, isPending } = useProfile();
 
   if (isPending) return <p className="text-muted">{t('common.loading')}</p>;
-  if (error) return <Alert>{errorText(error)}</Alert>;
+  if (error) {
+    const issue = setupIssue(error);
+    if (!issue) return <Alert>{errorText(error)}</Alert>;
+    return (
+      <div className="flex flex-col gap-6">
+        <header className="flex flex-col gap-1">
+          <h1 className="text-3xl font-medium">{t('profile.title')}</h1>
+          <p className="text-sm leading-[17px] text-muted">{t('profile.subtitle')}</p>
+        </header>
+        <SetupNotice issue={issue} />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-6">

@@ -25,7 +25,7 @@ function Trend({ value, text }: { value: ReturnType<typeof trend>; text: string 
   );
 }
 
-function Metric({ label, value, children }: { label: string; value: string | number; children: ReactNode }) {
+function Metric({ label, value, children }: { label: string; value: string | number; children?: ReactNode }) {
   return (
     <div className="chamfer flex flex-col gap-1 bg-surface p-4">
       <h3 className="font-sans text-xs font-semibold leading-[15px] tracking-wider text-muted">{label}</h3>
@@ -85,19 +85,27 @@ const COLUMNS: { label: MessageKey; width: string }[] = [
   { label: 'match.metrics.isolatedDeaths', width: '' },
 ];
 
+function TableHead() {
+  return (
+    <thead>
+      <tr className="h-[31px]">
+        {COLUMNS.map(({ label, width }) => (
+          <th key={label} scope="col" className={cn('text-xs font-semibold uppercase tracking-wider text-muted', width)}>
+            {t(label)}
+          </th>
+        ))}
+      </tr>
+    </thead>
+  );
+}
+
+const TABLE = 'w-full min-w-[680px] table-fixed text-left text-sm [&_td:first-child]:pl-3 [&_th:first-child]:pl-3';
+
 function MatchesTable({ matches }: { matches: MatchSummary[] }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[680px] table-fixed text-left text-sm [&_td:first-child]:pl-3 [&_th:first-child]:pl-3">
-        <thead>
-          <tr className="h-[31px]">
-            {COLUMNS.map(({ label, width }) => (
-              <th key={label} scope="col" className={cn('text-xs font-semibold uppercase tracking-wider text-muted', width)}>
-                {t(label)}
-              </th>
-            ))}
-          </tr>
-        </thead>
+      <table className={TABLE}>
+        <TableHead />
         <tbody>
           {matches.map((match) => {
             const result = matchResult(match);
@@ -132,6 +140,45 @@ export function RecentMatches({ matches }: { matches: MatchSummary[] }) {
       <h2 className="text-2xl font-medium leading-[29px]">{t('home.recent.title', { count: matches.length })}</h2>
       <Metrics matches={matches} />
       <MatchesTable matches={matches} />
+    </section>
+  );
+}
+
+const NONE = '—';
+const LABELS: MessageKey[] = [
+  'home.recent.results',
+  'home.recent.kda',
+  'home.recent.acs',
+  'home.recent.hs',
+  'match.metrics.isolatedDeaths',
+];
+
+/** As médias e a tabela sem dado nenhum, enquanto falta configurar. */
+export function RecentMatchesPlaceholder() {
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="text-2xl font-medium leading-[29px]">{t('home.recent.title', { count: 5 })}</h2>
+      <div className="grid grid-cols-2 gap-[15px] md:grid-cols-3 xl:grid-cols-5 [&>*]:min-h-[109px]">
+        {LABELS.map((label) => (
+          <Metric key={label} label={t(label)} value={NONE} />
+        ))}
+      </div>
+      <div className="overflow-x-auto">
+        <table className={TABLE}>
+          <TableHead />
+          <tbody>
+            {[0, 1, 2].map((row) => (
+              <tr key={row} className="h-10 text-muted odd:bg-surface">
+                {COLUMNS.map(({ label }) => (
+                  <td key={label}>
+                    {label === 'match.columns.agent' ? <span className="block h-6 w-6 bg-raised" aria-hidden /> : NONE}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

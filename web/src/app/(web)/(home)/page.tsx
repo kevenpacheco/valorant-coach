@@ -2,20 +2,37 @@
 
 import { EmptyState } from '@/components/EmptyState';
 import { FocusCard } from '@/components/FocusCard';
+import { SetupNotice } from '@/components/SetupNotice';
 import { Alert } from '@/components/ui/alert';
 import { t } from '@/i18n';
 import { errorText } from '@/lib/api';
 import { useHomeOverview } from '@/lib/home';
+import { setupIssue } from '@/lib/setup';
 import { AnalysisBanner } from './AnalysisBanner.tsx';
 import { HomeHeader } from './HomeHeader.tsx';
-import { LastMatchCard, TopMistakeCard } from './Highlights.tsx';
-import { RecentMatches } from './RecentMatches.tsx';
+import { HighlightsPlaceholder, LastMatchCard, TopMistakeCard } from './Highlights.tsx';
+import { RecentMatches, RecentMatchesPlaceholder } from './RecentMatches.tsx';
+
+const NO_FOCUS = { title: '—', detail: '—', drill: '—' };
 
 export default function HomePage() {
   const { data, error, isPending } = useHomeOverview();
 
   if (isPending) return <p className="text-muted">{t('common.loading')}</p>;
-  if (error) return <Alert>{errorText(error)}</Alert>;
+  if (error) {
+    const issue = setupIssue(error);
+    if (!issue) return <Alert>{errorText(error)}</Alert>;
+    // Falta configurar: a estrutura da página, sem dados, e o aviso do que preencher.
+    return (
+      <div className="flex flex-col gap-6">
+        <HomeHeader account={null} showAction={false} />
+        <SetupNotice issue={issue} />
+        <FocusCard focus={NO_FOCUS} />
+        <HighlightsPlaceholder />
+        <RecentMatchesPlaceholder />
+      </div>
+    );
+  }
 
   const lastMatch = data.recentMatches[0];
 
